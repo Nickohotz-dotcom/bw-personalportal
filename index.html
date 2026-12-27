@@ -283,13 +283,14 @@
       <div id="diag-box" class="diag-box"></div>
       <div id="global-err" class="msg-err" style="margin-bottom: 16px;"></div>
 
-      <!-- Übersicht -->
       <section id="tab-overview" class="section active">
         <div class="grid-2">
           <div class="card">
             <h2 style="margin-top: 0;">Meine Akte</h2>
             <div class="row"><span class="label">RP-Name</span><span id="ov-rp-name" class="val">Noch nicht angelegt</span></div>
             <div class="row"><span class="label">Roblox-Name</span><span id="ov-roblox-name" class="val">–</span></div>
+            <div class="row"><span class="label">Roblox-ID</span><span id="ov-roblox-id" class="val">–</span></div>
+            <div class="row"><span class="label">Discord-ID</span><span id="ov-discord-id" class="val">–</span></div>
             <div class="row"><span class="label">Dienstgrad</span><span id="ov-rank" class="val">Rekrut</span></div>
             <div class="row"><span class="label">Dienststelle</span><span id="ov-unit" class="val">Keine Zuordnung</span></div>
             <div class="row"><span class="label">Geburtstag</span><span id="ov-birthday" class="val">–</span></div>
@@ -303,7 +304,6 @@
         </div>
       </section>
 
-      <!-- Termine -->
       <section id="tab-free-dates" class="section">
         <div class="week-bar">
           <button id="prev-week" class="btn btn-ghost" type="button">← Vorherige Woche</button>
@@ -439,13 +439,14 @@
         </div>
       </section>
 
-      <!-- Meine Akte -->
       <section id="tab-my-file" class="section">
         <div class="grid-2">
           <div class="card">
             <h2 style="margin-top: 0;">Stammdaten</h2>
             <div class="row"><span class="label">RP-Name</span><span id="file-rp-name" class="val">–</span></div>
             <div class="row"><span class="label">Roblox-Name</span><span id="file-roblox-name" class="val">–</span></div>
+            <div class="row"><span class="label">Roblox-ID</span><span id="file-roblox-id" class="val">–</span></div>
+            <div class="row"><span class="label">Discord-ID</span><span id="file-discord-id" class="val">–</span></div>
             <div class="row"><span class="label">Dienstgrad</span><span id="file-rank" class="val">–</span></div>
             <div class="row"><span class="label">Dienststelle</span><span id="file-unit" class="val">–</span></div>
             <div class="row"><span class="label">Geburtstag</span><span id="file-birthday" class="val">–</span></div>
@@ -455,12 +456,11 @@
           </div>
           <div class="card">
             <h2 style="margin-top: 0;">Hinweis zur Akte</h2>
-            <p style="color: var(--muted);">Akten werden durch Karrierecenter und Projektinhaber gepflegt. Löschen ist exklusiv dem Projektinhaber vorbehalten.</p>
+            <p style="color: var(--muted);">Akten werden über die Supabase-UID verknüpft und zusätzlich mit Discord-ID und Roblox-ID geführt. Löschen ist exklusiv dem Projektinhaber vorbehalten.</p>
           </div>
         </div>
       </section>
 
-      <!-- Ausbildung & Dienst -->
       <section id="tab-exams" class="section">
         <div class="card"><h2 style="margin-top: 0;">Meine Theorieprüfungen</h2><p style="color: var(--muted);">Keine freigegebenen Prüfungen vorhanden.</p></div>
       </section>
@@ -477,7 +477,6 @@
         </div>
       </section>
 
-      <!-- Karrierecenter -->
       <section id="tab-career-requests" class="section">
         <div class="card"><h2 style="margin-top: 0;">Anfragen prüfen</h2><div id="career-requests-list"></div></div>
       </section>
@@ -493,6 +492,8 @@
                 <option value="career_center">career_center</option>
                 <option value="project_owner">project_owner</option>
               </select>
+              <input id="target-discord-id" placeholder="Discord-ID (z. B. 123456789012345678)" />
+              <input id="target-roblox-id" placeholder="Roblox-ID (z. B. 987654321)" />
               <input id="target-rp-name" placeholder="RP-Name" required />
               <input id="target-roblox-name" placeholder="Roblox-Name" required />
               <input id="target-rank" placeholder="Dienstgrad (z. B. Gefreiter)" required />
@@ -507,6 +508,7 @@
 
           <div class="card">
             <h2 style="margin-top: 0;">Alle Akten</h2>
+            <input id="profile-search" placeholder="Suche nach RP-Name, Roblox-Name, Roblox-ID oder Discord-ID…" style="margin-bottom: 10px;" />
             <div id="all-profiles-list"></div>
           </div>
         </div>
@@ -675,6 +677,8 @@
       if (!p) return;
       document.getElementById("target-user-id").value = p.id || "";
       document.getElementById("target-role").value = p.role || "soldier";
+      document.getElementById("target-discord-id").value = p.discord_id || "";
+      document.getElementById("target-roblox-id").value = p.roblox_id || "";
       document.getElementById("target-rp-name").value = p.rp_name || "";
       document.getElementById("target-roblox-name").value = p.roblox_name || "";
       document.getElementById("target-rank").value = p.rank || "";
@@ -696,6 +700,33 @@
       await loadAllProfiles();
     };
 
+    function renderProfilesList() {
+      const q = (document.getElementById("profile-search")?.value || "").trim().toLowerCase();
+      const filtered = q
+        ? allProfiles.filter((p) => [p.rp_name, p.roblox_name, p.roblox_id, p.discord_id, p.rank, p.unit, p.id].some((v) => (v || "").toLowerCase().includes(q)))
+        : allProfiles;
+
+      const el = document.getElementById("all-profiles-list");
+      el.innerHTML = filtered.length ? filtered.map((p) => `
+        <div class="req-card">
+          <div class="req-head">
+            <strong>${p.rp_name || "Ohne RP-Name"} (${p.rank || "Rekrut"})</strong>
+            <span class="pill ${p.role === "project_owner" ? "owner" : ""}">${p.role}</span>
+          </div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px;">
+            Roblox: ${p.roblox_name || "–"} (ID: ${p.roblox_id || "–"}) · Discord-ID: ${p.discord_id || "–"} · Dienststelle: ${p.unit || "–"}
+          </div>
+          <div style="color:var(--muted);font-size:12px;margin-top:4px;">Führerscheine: ${p.driver_licenses || "–"} · UID: ${p.id}</div>
+          <div class="req-actions">
+            <button class="btn btn-accept" onclick="editProfile('${p.id}')" type="button">Bearbeiten</button>
+            ${isOwner() && p.id !== currentUser.id ? `<button class="btn btn-reject" onclick="deleteProfile('${p.id}')" type="button">Löschen</button>` : ""}
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);">Keine Akten gefunden.</p>`;
+    }
+
+    document.getElementById("profile-search").addEventListener("input", renderProfilesList);
+
     async function loadAllProfiles() {
       if (!isStaff()) return;
       const { data, error } = await supabaseClient.from("profiles").select("*").order("rp_name", { ascending: true });
@@ -706,24 +737,8 @@
       }
       allProfiles = data || [];
       const licSelect = document.getElementById("lic-user-id");
-      licSelect.innerHTML = allProfiles.map((p) => `<option value="${p.id}">${p.rp_name || p.id} (${p.rank || "Rekrut"})</option>`).join("");
-
-      el.innerHTML = allProfiles.length ? allProfiles.map((p) => `
-        <div class="req-card">
-          <div class="req-head">
-            <strong>${p.rp_name || "Ohne RP-Name"} (${p.rank || "Rekrut"})</strong>
-            <span class="pill ${p.role === "project_owner" ? "owner" : ""}">${p.role}</span>
-          </div>
-          <div style="color:var(--muted);font-size:13px;margin-top:6px;">
-            Roblox: ${p.roblox_name || "–"} · Dienststelle: ${p.unit || "–"} · Führerscheine: ${p.driver_licenses || "–"}
-          </div>
-          <div style="color:var(--muted);font-size:12px;margin-top:4px;">UID: ${p.id}</div>
-          <div class="req-actions">
-            <button class="btn btn-accept" onclick="editProfile('${p.id}')" type="button">Bearbeiten</button>
-            ${isOwner() && p.id !== currentUser.id ? `<button class="btn btn-reject" onclick="deleteProfile('${p.id}')" type="button">Löschen</button>` : ""}
-          </div>
-        </div>
-      `).join("") : `<p style="color:var(--muted);">Keine Akten vorhanden.</p>`;
+      licSelect.innerHTML = allProfiles.map((p) => `<option value="${p.id}">${p.rp_name || p.id} · Roblox-ID: ${p.roblox_id || "–"}</option>`).join("");
+      renderProfilesList();
     }
 
     function getWeekDays() {
@@ -806,6 +821,8 @@
       const payload = {
         id: document.getElementById("target-user-id").value.trim(),
         role: document.getElementById("target-role").value,
+        discord_id: document.getElementById("target-discord-id").value.trim() || null,
+        roblox_id: document.getElementById("target-roblox-id").value.trim() || null,
         rp_name: document.getElementById("target-rp-name").value.trim(),
         roblox_name: document.getElementById("target-roblox-name").value.trim(),
         rank: document.getElementById("target-rank").value.trim(),
@@ -860,10 +877,21 @@
       e.target.reset();
     });
 
+    function getDiscordIdFromUser(user) {
+      return (
+        user?.user_metadata?.provider_id ||
+        user?.user_metadata?.sub ||
+        user?.identities?.find((i) => i.provider === "discord")?.id ||
+        "–"
+      );
+    }
+
     function renderProfile() {
       const discordName = currentUser?.user_metadata?.global_name || currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || "Soldat";
       const rp = currentProfile?.rp_name || "Noch nicht angelegt";
       const roblox = currentProfile?.roblox_name || "–";
+      const robloxId = currentProfile?.roblox_id || "–";
+      const discordId = currentProfile?.discord_id || getDiscordIdFromUser(currentUser);
       const rank = currentProfile?.rank || "Rekrut";
       const unit = currentProfile?.unit || "Keine Zuordnung";
       const birthday = currentProfile?.birthday || "–";
@@ -881,6 +909,8 @@
 
       document.getElementById("ov-rp-name").textContent = rp;
       document.getElementById("ov-roblox-name").textContent = roblox;
+      document.getElementById("ov-roblox-id").textContent = robloxId;
+      document.getElementById("ov-discord-id").textContent = discordId;
       document.getElementById("ov-rank").textContent = rank;
       document.getElementById("ov-unit").textContent = unit;
       document.getElementById("ov-birthday").textContent = birthday;
@@ -889,6 +919,8 @@
 
       document.getElementById("file-rp-name").textContent = rp;
       document.getElementById("file-roblox-name").textContent = roblox;
+      document.getElementById("file-roblox-id").textContent = robloxId;
+      document.getElementById("file-discord-id").textContent = discordId;
       document.getElementById("file-rank").textContent = rank;
       document.getElementById("file-unit").textContent = unit;
       document.getElementById("file-birthday").textContent = birthday;
@@ -918,7 +950,7 @@
       const diag = document.getElementById("diag-box");
       if (error || !profile) {
         diag.style.display = "block";
-        diag.innerHTML = `<strong>Diagnose:</strong> UID <code>${user.id}</code> · Profil nicht lesbar oder leer${error ? ` (${error.message})` : ""}. Prüfe die RLS-SELECT-Policy auf <code>public.profiles</code>.`;
+        diag.innerHTML = `<strong>Diagnose:</strong> UID <code>${user.id}</code> · Profil nicht lesbar oder leer${error ? ` (${error.message})` : ""}.`;
       } else {
         diag.style.display = "none";
       }
