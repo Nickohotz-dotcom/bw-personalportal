@@ -28,107 +28,50 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       background: radial-gradient(circle at top right, #1b251f, var(--bg));
-      color: var(--text);
-      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text); font-family: "Inter", system-ui, sans-serif;
     }
+    h1, h2, h3, .brand-title { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -0.02em; }
 
-    h1, h2, h3, .brand-title {
-      font-family: "Space Grotesk", "Inter", sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    .login-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 32px;
-    }
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .login-card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
 
     .app { display: none; min-height: 100vh; }
-    .app.active { display: grid; grid-template-columns: 260px 1fr; }
+    .app.active { display: grid; grid-template-columns: 265px 1fr; }
 
     aside {
-      background: var(--sidebar);
-      border-right: 1px solid var(--line);
-      padding: 22px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      background: var(--sidebar); border-right: 1px solid var(--line);
+      padding: 22px 14px; display: flex; flex-direction: column; gap: 14px;
     }
-
     .brand-title { font-size: 22px; margin: 0; }
-    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
 
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .group-btn, .nav-item, .nav-leaf {
+      width: 100%; text-align: left; background: transparent; color: var(--muted);
+      border: 1px solid transparent; border-radius: 10px; padding: 10px 12px;
+      font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    }
+    .group-btn { font-weight: 600; color: var(--text); margin-top: 4px; }
+    .sub-list { display: none; flex-direction: column; gap: 4px; padding-left: 10px; }
+    .sub-list.open { display: flex; }
+
+    .nav-item:hover, .nav-leaf:hover { background: rgba(122, 139, 85, 0.1); color: var(--text); }
+    .nav-item.active, .nav-leaf.active {
+      background: rgba(122, 139, 85, 0.22); border-color: rgba(122, 139, 85, 0.45); color: var(--text);
     }
 
-    .nav-btn:hover { background: rgba(122, 139, 85, 0.1); color: var(--text); }
-    .nav-btn.active {
-      background: rgba(122, 139, 85, 0.2);
-      border-color: rgba(122, 139, 85, 0.45);
-      color: var(--text);
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .sidebar-footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .profile-mini { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      object-fit: cover; background: var(--card-2); border: 1px solid var(--line);
-    }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--card-2); border: 1px solid var(--line); }
 
-    main { padding: 28px 34px; max-width: 1260px; width: 100%; }
-
-    .topbar {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
-    }
-
-    .eyebrow {
-      font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--muted); margin-bottom: 6px;
-    }
-
+    main { padding: 28px 34px; max-width: 1320px; width: 100%; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
     h1 { margin: 0; font-size: 34px; }
 
-    .btn {
-      border: 0; border-radius: 10px; padding: 10px 15px;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-    }
+    .btn { border: 0; border-radius: 10px; padding: 10px 15px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--accent); color: #101511; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
@@ -136,24 +79,15 @@
     .btn-reject { background: var(--err-bg); color: var(--err-text); border: 1px solid rgba(196, 86, 86, 0.5); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 16px; padding: 24px;
-    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
 
-    .row {
-      display: flex; justify-content: space-between; gap: 16px;
-      padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px;
-    }
+    .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
     .row:last-child { border-bottom: 0; }
     .label { color: var(--muted); }
     .val { font-weight: 600; text-align: right; }
 
-    .pill {
-      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px;
-      background: var(--warn-bg); color: var(--warn-text);
-    }
-    .pill.angenommen { background: var(--ok-bg); color: var(--ok-text); }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--warn-bg); color: var(--warn-text); }
+    .pill.angenommen, .pill.gebucht { background: var(--ok-bg); color: var(--ok-text); }
     .pill.abgelehnt { background: var(--err-bg); color: var(--err-text); }
 
     .section { display: none; }
@@ -165,25 +99,21 @@
       border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 14px;
     }
 
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0, 0, 0, 0.65); place-items: center; padding: 20px; z-index: 50;
-    }
-    .modal-backdrop.open { display: grid; }
-    .modal {
-      width: 100%; max-width: 640px; background: var(--card);
-      border: 1px solid var(--line); border-radius: 16px; padding: 24px;
-    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .week-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+    .calendar-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { border: 1px solid rgba(255,255,255,0.06); padding: 10px; vertical-align: top; font-size: 13px; }
+    th { background: var(--card-2); color: var(--muted); text-align: left; }
+    .slot { padding: 8px; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+    .slot.frei { background: var(--ok-bg); border: 1px solid rgba(122,139,85,0.55); }
+    .slot.gebucht { background: rgba(255,255,255,0.05); color: var(--muted); cursor: default; }
 
-    .req-card {
-      border: 1px solid var(--line); background: var(--card-2);
-      border-radius: 12px; padding: 14px; margin-top: 12px;
-    }
-    .req-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .req-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .req-card { border: 1px solid var(--line); background: var(--card-2); border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .req-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .req-actions { display: flex; gap: 8px; margin-top: 10px; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .app.active { grid-template-columns: 1fr; }
       .grid-2, .form-grid { grid-template-columns: 1fr; }
     }
@@ -194,7 +124,7 @@
     <div class="login-card">
       <div class="eyebrow">Bundeswehr Roleplay</div>
       <h1 style="font-size: 28px; margin-bottom: 8px;">BW Personalportal</h1>
-      <p style="color: var(--muted); margin: 0 0 20px;">Melde dich mit Discord an.</p>
+      <p style="color: var(--muted); margin: 0 0 20px;">Melde dich mit Discord an, um deine Akte und Termine zu öffnen.</p>
       <button id="login-btn" class="btn btn-primary" style="width: 100%;" type="button">Mit Discord anmelden</button>
     </div>
   </div>
@@ -206,14 +136,39 @@
         <div class="brand-sub">Personalmanagement · Roleplay</div>
       </div>
 
-      <nav style="display: flex; flex-direction: column; gap: 6px;">
-        <button class="nav-btn active" data-tab="overview" type="button">Übersicht</button>
-        <button class="nav-btn" data-tab="requests" type="button">Meine Anfragen</button>
-        <button class="nav-btn" data-tab="files" type="button">Meine Akte</button>
-        <button id="career-nav" class="nav-btn" data-tab="career" type="button" style="display: none;">
-          Karrierecenter <span class="pill angenommen">Staff</span>
-        </button>
-      </nav>
+      <button class="nav-leaf active" data-tab="overview" type="button">Übersicht</button>
+
+      <button class="group-btn" data-group="grp-dates" type="button">▾ Termine</button>
+      <div id="grp-dates" class="sub-list open">
+        <button class="nav-item" data-tab="free-dates" type="button">Freie Termine</button>
+        <button class="nav-item" data-tab="my-dates" type="button">Meine Termine</button>
+        <button class="nav-item" data-tab="request-date" type="button">Termin anfragen</button>
+      </div>
+
+      <button class="group-btn" data-group="grp-files" type="button">▾ Akten</button>
+      <div id="grp-files" class="sub-list open">
+        <button class="nav-item" data-tab="my-file" type="button">Meine Akte</button>
+      </div>
+
+      <button class="group-btn" data-group="grp-training" type="button">▾ Ausbildung</button>
+      <div id="grp-training" class="sub-list">
+        <button class="nav-item" data-tab="exams" type="button">Theorieprüfungen</button>
+        <button class="nav-item" data-tab="academy" type="button">Lehrportal</button>
+      </div>
+
+      <button class="group-btn" data-group="grp-duty" type="button">▾ Dienst</button>
+      <div id="grp-duty" class="sub-list">
+        <button class="nav-item" data-tab="regulations" type="button">Dienstvorschriften</button>
+      </div>
+
+      <div id="career-nav-wrap" style="display: none;">
+        <button class="group-btn" data-group="grp-career" type="button">▾ Karrierecenter</button>
+        <div id="grp-career" class="sub-list open">
+          <button class="nav-item" data-tab="career-requests" type="button">Anfragen prüfen</button>
+          <button class="nav-item" data-tab="career-files" type="button">Akten pflegen</button>
+          <button class="nav-item" data-tab="career-slots" type="button">Slots einstellen</button>
+        </div>
+      </div>
 
       <div class="sidebar-footer">
         <div class="profile-mini">
@@ -230,91 +185,159 @@
     <main>
       <div class="topbar">
         <div>
-          <div class="eyebrow">Personalportal</div>
-          <h1 id="welcome-title">Moin</h1>
+          <div id="page-eyebrow" class="eyebrow">Übersicht</div>
+          <h1 id="page-title">Moin</h1>
         </div>
-        <button id="new-request-btn" class="btn btn-primary" type="button">Neue Anfrage</button>
+        <button class="btn btn-primary" data-tab="request-date" type="button">Neue Anfrage</button>
       </div>
 
+      <!-- Übersicht -->
       <section id="tab-overview" class="section active">
         <div class="grid-2">
           <div class="card">
             <h2 style="margin-top: 0;">Meine Akte</h2>
-            <div class="row"><span class="label">RP-Name</span><span id="rp-name" class="val">–</span></div>
-            <div class="row"><span class="label">Dienstgrad</span><span id="rp-rank" class="val">Rekrut</span></div>
-            <div class="row"><span class="label">Dienststelle</span><span id="rp-unit" class="val">Keine Zuordnung</span></div>
-            <div class="row"><span class="label">Qualifikationen</span><span id="rp-quals" class="val">–</span></div>
+            <div class="row"><span class="label">RP-Name</span><span id="ov-rp-name" class="val">–</span></div>
+            <div class="row"><span class="label">Dienstgrad</span><span id="ov-rank" class="val">Rekrut</span></div>
+            <div class="row"><span class="label">Dienststelle</span><span id="ov-unit" class="val">Keine Zuordnung</span></div>
+            <div class="row"><span class="label">Qualifikationen</span><span id="ov-quals" class="val">–</span></div>
           </div>
-
           <div class="card">
             <h2 style="margin-top: 0;">Meine Anfragen</h2>
-            <div id="overview-requests"></div>
+            <div id="ov-requests"></div>
           </div>
         </div>
       </section>
 
-      <section id="tab-requests" class="section">
+      <!-- Freie Termine -->
+      <section id="tab-free-dates" class="section">
+        <div class="week-bar">
+          <button id="prev-week" class="btn btn-ghost" type="button">← Vorherige Woche</button>
+          <strong id="week-label">Woche</strong>
+          <button id="next-week" class="btn btn-ghost" type="button">Nächste Woche →</button>
+        </div>
+        <div class="calendar-wrap">
+          <table>
+            <thead><tr id="cal-head"></tr></thead>
+            <tbody id="cal-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Meine Termine / Anfragen -->
+      <section id="tab-my-dates" class="section">
         <div class="card">
-          <h2 style="margin-top: 0;">Alle meine Anfragen</h2>
+          <div class="filters">
+            <button class="btn btn-primary filter-btn" data-filter="offen" type="button">Offen</button>
+            <button class="btn btn-ghost filter-btn" data-filter="angenommen" type="button">Angenommen</button>
+            <button class="btn btn-ghost filter-btn" data-filter="abgelehnt" type="button">Abgelehnt</button>
+            <button class="btn btn-ghost filter-btn" data-filter="alle" type="button">Alle</button>
+          </div>
           <div id="my-requests-list"></div>
         </div>
       </section>
 
-      <section id="tab-files" class="section">
+      <!-- Termin anfragen -->
+      <section id="tab-request-date" class="section">
         <div class="card">
-          <h2 style="margin-top: 0;">Personalakte</h2>
-          <p id="dossier-meta" style="color: var(--muted);"></p>
+          <h2 style="margin-top: 0;">Gespräch oder Prüfung anfragen</h2>
+          <form id="request-form" class="form-grid">
+            <select id="req-category" required>
+              <option value="Gespräch">Beratungs- / Laufbahngespräch</option>
+              <option value="Prüfung">Prüfung (z. B. Fahrprüfung Kl. B)</option>
+              <option value="Fortbildung">Fortbildung / Lehrgang</option>
+            </select>
+            <input id="req-topic" placeholder="Anliegen (z. B. Fahrprüfung Kl. B)" required />
+            <input id="req-rp-name" placeholder="RP-Name" required />
+            <input id="req-roblox-name" placeholder="Roblox-Name" required />
+            <select id="req-rank" required>
+              <option value="Zivil">Zivil</option>
+              <option value="Schütze">Schütze</option>
+              <option value="Gefreiter" selected>Gefreiter</option>
+              <option value="Obergefreiter">Obergefreiter</option>
+              <option value="Unteroffizier">Unteroffizier</option>
+              <option value="Feldwebel">Feldwebel</option>
+              <option value="Leutnant">Leutnant</option>
+            </select>
+            <input id="req-date" type="datetime-local" />
+            <input id="req-duration" type="number" value="30" min="10" max="240" />
+            <input id="req-location" placeholder="Ort / Treffpunkt (optional)" />
+            <textarea id="req-notes" rows="3" placeholder="Weitere Informationen..." style="grid-column: 1 / -1;"></textarea>
+            <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Anfrage stellen</button>
+          </form>
+          <p id="req-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
         </div>
       </section>
 
-      <section id="tab-career" class="section">
+      <!-- Meine Akte -->
+      <section id="tab-my-file" class="section">
         <div class="grid-2">
           <div class="card">
-            <h2 style="margin-top: 0;">Anfragen prüfen</h2>
-            <div id="career-requests-list"></div>
+            <h2 style="margin-top: 0;">Stammdaten</h2>
+            <div class="row"><span class="label">RP-Name</span><span id="file-rp-name" class="val">–</span></div>
+            <div class="row"><span class="label">Dienstgrad</span><span id="file-rank" class="val">–</span></div>
+            <div class="row"><span class="label">Dienststelle</span><span id="file-unit" class="val">–</span></div>
+            <div class="row"><span class="label">Qualifikationen</span><span id="file-quals" class="val">–</span></div>
+            <div class="row"><span class="label">Supabase UID</span><span id="file-uid" class="val">–</span></div>
           </div>
-
           <div class="card">
-            <h2 style="margin-top: 0;">Akte eintragen / aktualisieren</h2>
-            <form id="career-form" class="form-grid">
-              <input id="target-user-id" placeholder="Supabase User-ID (UUID)" required />
-              <input id="target-rp-name" placeholder="RP-Name" required />
-              <input id="target-rank" placeholder="Dienstgrad" required />
-              <input id="target-unit" placeholder="Dienststelle" required />
-              <input id="target-quals" placeholder="Qualifikationen" style="grid-column: 1 / -1;" />
-              <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Akte speichern</button>
-            </form>
-            <p id="career-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
+            <h2 style="margin-top: 0;">Verlauf</h2>
+            <p style="color: var(--muted);">Einträge werden durch das Karrierecenter gepflegt.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- Ausbildung & Dienst -->
+      <section id="tab-exams" class="section">
+        <div class="card"><h2 style="margin-top: 0;">Meine Theorieprüfungen</h2><p style="color: var(--muted);">Keine freigegebenen Prüfungen vorhanden.</p></div>
+      </section>
+      <section id="tab-academy" class="section">
+        <div class="card"><h2 style="margin-top: 0;">Lehrportal</h2><p style="color: var(--muted);">Kursangebot wird durch das Karrierecenter freigeschaltet.</p></div>
+      </section>
+      <section id="tab-regulations" class="section">
+        <div class="card">
+          <h2 style="margin-top: 0;">Dienstvorschriften (Platzhalter)</h2>
+          <div class="grid-2">
+            <div class="req-card"><strong>DV 01 · Allgemeiner Dienstbetrieb</strong><p style="color:var(--muted);margin:6px 0 0;">Vorschau ohne PDF-Export.</p></div>
+            <div class="req-card"><strong>DV 02 · Personalführung</strong><p style="color:var(--muted);margin:6px 0 0;">Vorschau ohne PDF-Export.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Karrierecenter -->
+      <section id="tab-career-requests" class="section">
+        <div class="card"><h2 style="margin-top: 0;">Anfragen prüfen</h2><div id="career-requests-list"></div></div>
+      </section>
+
+      <section id="tab-career-files" class="section">
+        <div class="card">
+          <h2 style="margin-top: 0;">Akte eintragen / aktualisieren</h2>
+          <form id="career-file-form" class="form-grid">
+            <input id="target-user-id" placeholder="Supabase User-ID (UUID) des Soldaten" required />
+            <input id="target-rp-name" placeholder="RP-Name" required />
+            <input id="target-rank" placeholder="Dienstgrad" required />
+            <input id="target-unit" placeholder="Dienststelle" required />
+            <input id="target-quals" placeholder="Qualifikationen (z. B. Fahrprüfung Kl. B)" style="grid-column: 1 / -1;" />
+            <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Akte speichern</button>
+          </form>
+          <p id="career-file-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
+        </div>
+      </section>
+
+      <section id="tab-career-slots" class="section">
+        <div class="card">
+          <h2 style="margin-top: 0;">Freien Termin-Slot einstellen</h2>
+          <form id="slot-form" class="form-grid">
+            <input id="slot-date" type="date" required />
+            <input id="slot-time" type="time" value="19:00" required />
+            <input id="slot-area" value="Karrierecenter" placeholder="Bereich" required />
+            <input id="slot-staff" placeholder="Bearbeiter (z. B. Feldwebel Müller)" required />
+            <input id="slot-topic" value="Gespräch" placeholder="Art" style="grid-column: 1 / -1;" />
+            <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Slot freigeben</button>
+          </form>
+          <p id="slot-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- Modal: Neue Anfrage -->
-  <div id="request-modal" class="modal-backdrop">
-    <div class="modal">
-      <h2 style="margin-top: 0;">Neue Anfrage stellen</h2>
-      <form id="request-form" class="form-grid">
-        <select id="req-category" required>
-          <option value="Gespräch">Gespräch (Beratungs- / Laufbahngespräch)</option>
-          <option value="Prüfung">Prüfung (z. B. Fahrprüfung / Abschluss)</option>
-          <option value="Fortbildung">Fortbildung / Lehrgang</option>
-        </select>
-        <input id="req-topic" placeholder="Anliegen (z. B. Fahrprüfung Kl. B)" required />
-        <input id="req-rp-name" placeholder="RP-Name" required />
-        <input id="req-roblox-name" placeholder="Roblox-Name" required />
-        <input id="req-rank" placeholder="Aktueller Dienstgrad" required />
-        <input id="req-date" placeholder="Wunschtermin (z. B. 30.12.2026 19:00)" />
-        <input id="req-duration" type="number" value="30" min="10" max="240" placeholder="Dauer (Min.)" />
-        <input id="req-location" placeholder="Ort / Treffpunkt (optional)" />
-        <textarea id="req-notes" rows="3" placeholder="Weitere Informationen..." style="grid-column: 1 / -1;"></textarea>
-        <div style="grid-column: 1 / -1; display: flex; gap: 10px; justify-content: flex-end;">
-          <button id="cancel-request-btn" class="btn btn-ghost" type="button">Abbrechen</button>
-          <button class="btn btn-primary" type="submit">Anfrage absenden</button>
-        </div>
-      </form>
-    </div>
   </div>
 
   <script>
@@ -324,42 +347,62 @@
 
     let currentUser = null;
     let currentRole = "soldier";
+    let myRequests = [];
+    let currentFilter = "offen";
+    let weekOffset = 0;
 
-    const switchTab = (tab) => {
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".group-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const list = document.getElementById(btn.dataset.group);
+        list.classList.toggle("open");
+      });
+    });
+
+    function openTab(tab) {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".section").forEach((s) => s.classList.toggle("active", s.id === "tab-" + tab));
-    };
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      const activeBtn = document.querySelector(`.nav-item[data-tab="${tab}"], .nav-leaf[data-tab="${tab}"]`);
+      document.getElementById("page-title").textContent = activeBtn ? activeBtn.textContent.trim() : "Portal";
+      document.getElementById("page-eyebrow").textContent = "BW Personalportal";
+      if (tab === "free-dates") loadCalendar();
+    }
 
-    const modal = document.getElementById("request-modal");
-    document.getElementById("new-request-btn").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("cancel-request-btn").addEventListener("click", () => modal.classList.remove("open"));
+    document.querySelectorAll("[data-tab]").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
 
-    function renderRequestList(container, items, isCareer) {
-      if (!items || items.length === 0) {
-        container.innerHTML = `<p style="color: var(--muted); margin: 0;">Keine Anfragen vorhanden.</p>`;
-        return;
-      }
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.className = b === btn ? "btn btn-primary filter-btn" : "btn btn-ghost filter-btn");
+        renderMyRequests();
+      });
+    });
 
-      container.innerHTML = items.map((r) => `
+    function renderRequestCard(r, isCareer) {
+      return `
         <div class="req-card">
           <div class="req-head">
             <strong>${r.code} · ${r.category}: ${r.topic}</strong>
             <span class="pill ${r.status}">${r.status}</span>
           </div>
-          <div style="color: var(--muted); font-size: 13px; margin-top: 6px;">
+          <div style="color:var(--muted);font-size:13px;margin-top:6px;">
             RP-Name: ${r.rp_name} · Roblox: ${r.roblox_name} · Dienstgrad: ${r.current_rank}
-            ${r.preferred_date ? ` · Termin: ${r.preferred_date}` : ""}
+            ${r.preferred_date ? ` · ${r.preferred_date}` : ""}
           </div>
-          ${r.notes ? `<div style="font-size: 13px; margin-top: 6px;">${r.notes}</div>` : ""}
+          ${r.notes ? `<div style="font-size:13px;margin-top:6px;">${r.notes}</div>` : ""}
           ${isCareer && r.status === "offen" ? `
             <div class="req-actions">
-              <button class="btn btn-accept" onclick="decideRequest('${r.id}', 'angenommen')" type="button">Annehmen</button>
-              <button class="btn btn-reject" onclick="decideRequest('${r.id}', 'abgelehnt')" type="button">Ablehnen</button>
+              <button class="btn btn-accept" onclick="decideRequest('${r.id}','angenommen')" type="button">Annehmen</button>
+              <button class="btn btn-reject" onclick="decideRequest('${r.id}','abgelehnt')" type="button">Ablehnen</button>
             </div>
           ` : ""}
         </div>
-      `).join("");
+      `;
+    }
+
+    function renderMyRequests() {
+      const list = currentFilter === "alle" ? myRequests : myRequests.filter((r) => r.status === currentFilter);
+      const el = document.getElementById("my-requests-list");
+      el.innerHTML = list.length ? list.map((r) => renderRequestCard(r, false)).join("") : `<p style="color:var(--muted);">Keine Einträge in dieser Auswahl.</p>`;
     }
 
     window.decideRequest = async (id, status) => {
@@ -371,50 +414,85 @@
     };
 
     async function loadRequests() {
-      const { data: mine } = await supabaseClient
-        .from("requests")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
-
-      renderRequestList(document.getElementById("overview-requests"), (mine || []).slice(0, 3), false);
-      renderRequestList(document.getElementById("my-requests-list"), mine || [], false);
+      const { data } = await supabaseClient.from("requests").select("*").eq("user_id", currentUser.id).order("created_at", { ascending: false });
+      myRequests = data || [];
+      document.getElementById("ov-requests").innerHTML = myRequests.length
+        ? myRequests.slice(0, 3).map((r) => `<div class="row"><span>${r.code} · ${r.topic}</span><span class="pill ${r.status}">${r.status}</span></div>`).join("")
+        : `<p style="color:var(--muted);margin:0;">Noch keine Anfragen gestellt.</p>`;
+      renderMyRequests();
 
       if (currentRole === "career_center") {
-        const { data: all } = await supabaseClient
-          .from("requests")
-          .select("*")
-          .order("created_at", { ascending: false });
-        renderRequestList(document.getElementById("career-requests-list"), all || [], true);
+        const { data: all } = await supabaseClient.from("requests").select("*").order("created_at", { ascending: false });
+        document.getElementById("career-requests-list").innerHTML = (all || []).length
+          ? all.map((r) => renderRequestCard(r, true)).join("")
+          : `<p style="color:var(--muted);">Keine Anfragen vorhanden.</p>`;
       }
     }
+
+    function getWeekDays() {
+      const now = new Date();
+      const day = (now.getDay() + 6) % 7;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - day + weekOffset * 7);
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return d.toISOString().slice(0, 10);
+      });
+    }
+
+    async function loadCalendar() {
+      const days = getWeekDays();
+      document.getElementById("week-label").textContent = `${days[0]} bis ${days[6]}`;
+      document.getElementById("cal-head").innerHTML = `<th>Uhr</th>` + days.map((d) => `<th>${d}</th>`).join("");
+      const { data: slots } = await supabaseClient.from("appointments").select("*").gte("slot_date", days[0]).lte("slot_date", days[6]);
+      const times = ["18:00", "19:00", "20:00", "21:00"];
+      document.getElementById("cal-body").innerHTML = times.map((t) => `
+        <tr>
+          <td><strong>${t}</strong></td>
+          ${days.map((d) => {
+            const matching = (slots || []).filter((s) => s.slot_date === d && s.slot_time.startsWith(t));
+            if (!matching.length) return `<td style="color:var(--muted);">–</td>`;
+            return `<td>${matching.map((s) => `
+              <div class="slot ${s.status}" onclick="${s.status === "frei" ? `bookSlot('${s.id}')` : ""}">
+                <strong>${s.staff_name}</strong><br>${s.topic} (${s.status})
+              </div>
+            `).join("")}</td>`;
+          }).join("")}
+        </tr>
+      `).join("");
+    }
+
+    window.bookSlot = async (id) => {
+      const rpName = document.getElementById("ov-rp-name").textContent;
+      const { error } = await supabaseClient.from("appointments").update({ status: "gebucht", booked_by: currentUser.id, booked_rp_name: rpName }).eq("id", id);
+      if (!error) await loadCalendar();
+    };
+
+    document.getElementById("prev-week").addEventListener("click", () => { weekOffset--; loadCalendar(); });
+    document.getElementById("next-week").addEventListener("click", () => { weekOffset++; loadCalendar(); });
 
     document.getElementById("request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = "A-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
       const { error } = await supabaseClient.from("requests").insert({
-        user_id: currentUser.id,
-        code,
+        user_id: currentUser.id, code,
         category: document.getElementById("req-category").value,
         topic: document.getElementById("req-topic").value.trim(),
         rp_name: document.getElementById("req-rp-name").value.trim(),
         roblox_name: document.getElementById("req-roblox-name").value.trim(),
-        current_rank: document.getElementById("req-rank").value.trim(),
-        preferred_date: document.getElementById("req-date").value.trim() || null,
+        current_rank: document.getElementById("req-rank").value,
+        preferred_date: document.getElementById("req-date").value || null,
         duration_minutes: Number(document.getElementById("req-duration").value) || 30,
         location: document.getElementById("req-location").value.trim() || null,
         notes: document.getElementById("req-notes").value.trim() || null
       });
-      if (!error) {
-        modal.classList.remove("open");
-        e.target.reset();
-        await loadRequests();
-      }
+      document.getElementById("req-msg").textContent = error ? "Fehler: " + error.message : "Anfrage gestellt.";
+      if (!error) { e.target.reset(); await loadRequests(); }
     });
 
-    document.getElementById("career-form").addEventListener("submit", async (e) => {
+    document.getElementById("career-file-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msg = document.getElementById("career-msg");
       const { error } = await supabaseClient.from("profiles").upsert({
         id: document.getElementById("target-user-id").value.trim(),
         rp_name: document.getElementById("target-rp-name").value.trim(),
@@ -422,7 +500,20 @@
         unit: document.getElementById("target-unit").value.trim(),
         qualifications: document.getElementById("target-quals").value.trim()
       }, { onConflict: "id" });
-      msg.textContent = error ? "Fehler: " + error.message : "Akte gespeichert.";
+      document.getElementById("career-file-msg").textContent = error ? "Fehler: " + error.message : "Akte gespeichert.";
+    });
+
+    document.getElementById("slot-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { error } = await supabaseClient.from("appointments").insert({
+        slot_date: document.getElementById("slot-date").value,
+        slot_time: document.getElementById("slot-time").value,
+        area: document.getElementById("slot-area").value.trim(),
+        staff_name: document.getElementById("slot-staff").value.trim(),
+        topic: document.getElementById("slot-topic").value.trim()
+      });
+      document.getElementById("slot-msg").textContent = error ? "Fehler: " + error.message : "Slot freigegeben.";
+      if (!error) e.target.reset();
     });
 
     async function loadPortal(session) {
@@ -438,30 +529,29 @@
 
       const meta = user.user_metadata || {};
       const name = meta.global_name || meta.full_name || meta.name || "Soldat";
-      document.getElementById("welcome-title").textContent = "Moin, " + name;
+      document.getElementById("page-title").textContent = "Moin, " + name;
       document.getElementById("side-name").textContent = name;
-      document.getElementById("dossier-meta").textContent = "User-ID: " + user.id;
-
+      document.getElementById("file-uid").textContent = user.id;
       if (meta.avatar_url) document.getElementById("avatar").src = meta.avatar_url;
 
-      const { data: profile } = await supabaseClient
-        .from("profiles")
-        .select("role, rp_name, rank, unit, qualifications")
-        .eq("id", user.id)
-        .maybeSingle();
-
+      const { data: profile } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
       currentRole = profile?.role || "soldier";
       document.getElementById("side-role").textContent = currentRole === "career_center" ? "Karrierecenter" : "Soldat";
-      document.getElementById("career-nav").style.display = currentRole === "career_center" ? "flex" : "none";
+      document.getElementById("career-nav-wrap").style.display = currentRole === "career_center" ? "block" : "none";
 
-      if (profile) {
-        document.getElementById("rp-name").textContent = profile.rp_name || name;
-        document.getElementById("rp-rank").textContent = profile.rank || "Rekrut";
-        document.getElementById("rp-unit").textContent = profile.unit || "Keine Zuordnung";
-        document.getElementById("rp-quals").textContent = profile.qualifications || "–";
-      }
+      const rp = profile?.rp_name || name;
+      const rank = profile?.rank || "Rekrut";
+      const unit = profile?.unit || "Keine Zuordnung";
+      const quals = profile?.qualifications || "–";
+      ["ov", "file"].forEach((prefix) => {
+        document.getElementById(`${prefix}-rp-name`).textContent = rp;
+        document.getElementById(`${prefix}-rank`).textContent = rank;
+        document.getElementById(`${prefix}-unit`).textContent = unit;
+        document.getElementById(`${prefix}-quals`).textContent = quals;
+      });
 
       await loadRequests();
+      await loadCalendar();
     }
 
     document.getElementById("login-btn").addEventListener("click", () => {
