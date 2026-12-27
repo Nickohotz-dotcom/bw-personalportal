@@ -102,6 +102,10 @@
 
     .msg-ok { color: var(--ok-text); margin-top: 10px; font-size: 14px; }
     .msg-err { color: var(--err-text); margin-top: 10px; font-size: 14px; }
+    .diag-box {
+      border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px;
+      background: rgba(0, 0, 0, 0.22); font-size: 13px; color: var(--muted); margin-bottom: 18px;
+    }
 
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .week-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
@@ -169,7 +173,7 @@
         <button class="group-btn" data-group="grp-career" type="button">▾ Karrierecenter</button>
         <div id="grp-career" class="sub-list open">
           <button class="nav-item" data-tab="career-requests" type="button">Anfragen prüfen</button>
-          <button class="nav-item" data-tab="career-files" type="button">Akten pflegen</button>
+          <button class="nav-item" data-tab="career-files" type="button">Akten anlegen / pflegen</button>
           <button class="nav-item" data-tab="career-slots" type="button">Slots einstellen</button>
         </div>
       </div>
@@ -195,6 +199,7 @@
         <button class="btn btn-primary" data-tab="request-date" type="button">Neue Anfrage</button>
       </div>
 
+      <div id="diag-box" class="diag-box">Status wird geladen…</div>
       <div id="global-err" class="msg-err" style="margin-bottom: 16px;"></div>
 
       <!-- Übersicht -->
@@ -271,15 +276,71 @@
               <input id="req-roblox-name" placeholder="Roblox-Name" required />
             </div>
             <div>
-              <label for="req-rank">Aktueller Dienstgrad</label>
+              <label for="req-rank">Aktueller Dienstgrad (Heer / Luftwaffe / Marine)</label>
               <select id="req-rank" required>
                 <option value="Zivil">Zivil</option>
-                <option value="Schütze">Schütze</option>
-                <option value="Gefreiter" selected>Gefreiter</option>
-                <option value="Obergefreiter">Obergefreiter</option>
-                <option value="Unteroffizier">Unteroffizier</option>
-                <option value="Feldwebel">Feldwebel</option>
-                <option value="Leutnant">Leutnant</option>
+                <optgroup label="Heer & Luftwaffe – Mannschaften">
+                  <option value="Soldat">Soldat</option>
+                  <option value="Gefreiter">Gefreiter</option>
+                  <option value="Obergefreiter">Obergefreiter</option>
+                  <option value="Hauptgefreiter">Hauptgefreiter</option>
+                  <option value="Stabsgefreiter">Stabsgefreiter</option>
+                  <option value="Oberstabsgefreiter">Oberstabsgefreiter</option>
+                </optgroup>
+                <optgroup label="Heer & Luftwaffe – Unteroffiziere ohne Portepee">
+                  <option value="Unteroffizier">Unteroffizier</option>
+                  <option value="Stabsunteroffizier">Stabsunteroffizier</option>
+                </optgroup>
+                <optgroup label="Heer & Luftwaffe – Unteroffiziere mit Portepee">
+                  <option value="Feldwebel">Feldwebel</option>
+                  <option value="Oberfeldwebel">Oberfeldwebel</option>
+                  <option value="Hauptfeldwebel">Hauptfeldwebel</option>
+                  <option value="Stabsfeldwebel">Stabsfeldwebel</option>
+                  <option value="Oberstabsfeldwebel">Oberstabsfeldwebel</option>
+                </optgroup>
+                <optgroup label="Heer & Luftwaffe – Offiziere">
+                  <option value="Leutnant">Leutnant</option>
+                  <option value="Oberleutnant">Oberleutnant</option>
+                  <option value="Hauptmann">Hauptmann</option>
+                  <option value="Major">Major</option>
+                  <option value="Oberstleutnant">Oberstleutnant</option>
+                  <option value="Oberst">Oberst</option>
+                  <option value="Brigadegeneral">Brigadegeneral</option>
+                  <option value="Generalmajor">Generalmajor</option>
+                  <option value="Generalleutnant">Generalleutnant</option>
+                  <option value="General">General</option>
+                </optgroup>
+                <optgroup label="Marine – Mannschaften">
+                  <option value="Matrose">Matrose</option>
+                  <option value="Gefreiter zur See">Gefreiter zur See</option>
+                  <option value="Obergefreiter zur See">Obergefreiter zur See</option>
+                  <option value="Hauptgefreiter zur See">Hauptgefreiter zur See</option>
+                  <option value="Stabsgefreiter zur See">Stabsgefreiter zur See</option>
+                  <option value="Oberstabsgefreiter zur See">Oberstabsgefreiter zur See</option>
+                </optgroup>
+                <optgroup label="Marine – Unteroffiziere ohne Portepee">
+                  <option value="Maat">Maat</option>
+                  <option value="Obermaat">Obermaat</option>
+                </optgroup>
+                <optgroup label="Marine – Unteroffiziere mit Portepee">
+                  <option value="Bootsmann">Bootsmann</option>
+                  <option value="Oberbootsmann">Oberbootsmann</option>
+                  <option value="Hauptbootsmann">Hauptbootsmann</option>
+                  <option value="Stabsbootsmann">Stabsbootsmann</option>
+                  <option value="Oberstabsbootsmann">Oberstabsbootsmann</option>
+                </optgroup>
+                <optgroup label="Marine – Offiziere & Admirale">
+                  <option value="Leutnant zur See">Leutnant zur See</option>
+                  <option value="Oberleutnant zur See">Oberleutnant zur See</option>
+                  <option value="Kapitänleutnant">Kapitänleutnant</option>
+                  <option value="Korvettenkapitän">Korvettenkapitän</option>
+                  <option value="Fregattenkapitän">Fregattenkapitän</option>
+                  <option value="Kapitän zur See">Kapitän zur See</option>
+                  <option value="Flottillenadmiral">Flottillenadmiral</option>
+                  <option value="Konteradmiral">Konteradmiral</option>
+                  <option value="Vizeadmiral">Vizeadmiral</option>
+                  <option value="Admiral">Admiral</option>
+                </optgroup>
               </select>
             </div>
             <div>
@@ -348,13 +409,13 @@
 
       <section id="tab-career-files" class="section">
         <div class="card">
-          <h2 style="margin-top: 0;">Akte eintragen / aktualisieren</h2>
+          <h2 style="margin-top: 0;">Akte für Soldaten anlegen / pflegen</h2>
           <form id="career-file-form" class="form-grid">
             <input id="target-user-id" placeholder="Supabase User-ID (UUID) des Soldaten" required />
             <input id="target-rp-name" placeholder="RP-Name" required />
             <input id="target-roblox-name" placeholder="Roblox-Name" required />
-            <input id="target-rank" placeholder="Dienstgrad" required />
-            <input id="target-unit" placeholder="Dienststelle" required />
+            <input id="target-rank" placeholder="Dienstgrad (z. B. Gefreiter)" required />
+            <input id="target-unit" placeholder="Dienststelle (z. B. Pioniere)" required />
             <input id="target-birthday" type="date" placeholder="Geburtstag" />
             <input id="target-quals" placeholder="Qualifikationen (z. B. Fahrprüfung Kl. B)" style="grid-column: 1 / -1;" />
             <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Akte speichern</button>
@@ -667,6 +728,9 @@
       }
       currentProfile = profile || null;
       currentRole = profile?.role === "career_center" ? "career_center" : "soldier";
+
+      document.getElementById("diag-box").textContent =
+        `UID: ${user.id} · Profil gefunden: ${profile ? "ja" : "nein"} · DB-Rolle: ${profile?.role || "keine"} · Portal-Rolle: ${currentRole}`;
 
       renderProfile();
       await loadRequests();
