@@ -5,12 +5,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BW Personalportal</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0f1411;
+      --card: #18201b;
+      --line: #2c3a31;
+      --text: #eef3ef;
+      --muted: #9fb0a4;
+      --accent: #7a8b55;
+      --accent-hover: #8d9f64;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1d2721, var(--bg));
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c5d1a5;
+      background: rgba(122, 139, 85, 0.18);
+      border: 1px solid rgba(122, 139, 85, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .user-box {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .user-box.active { display: flex; }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #26332b;
+      flex-shrink: 0;
+    }
+
+    .user-name { font-weight: 700; font-size: 16px; }
+    .user-sub { font-size: 13px; color: var(--muted); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #login-btn {
+      background: var(--accent);
+      color: #101511;
+      flex: 1;
+    }
+
+    #login-btn:hover { background: var(--accent-hover); }
+
+    #logout-btn {
+      display: none;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    #logout-btn.active { display: inline-block; }
+  </style>
 </head>
 <body>
-  <main id="app">
+  <main class="card">
+    <div class="badge">Bundeswehr Roleplay</div>
     <h1>BW Personalportal</h1>
-    <button id="login-btn" type="button">Mit Discord anmelden</button>
-    <p id="status">Nicht angemeldet.</p>
+    <p id="status">Bitte mit deinem Discord-Konto anmelden.</p>
+
+    <div id="user-box" class="user-box">
+      <img id="avatar" class="avatar" alt="Discord Avatar" />
+      <div>
+        <div id="discord-name" class="user-name"></div>
+        <div id="discord-sub" class="user-sub">Dienstakte aktiv</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="login-btn" type="button">Mit Discord anmelden</button>
+      <button id="logout-btn" type="button">Abmelden</button>
+    </div>
   </main>
 
   <script>
@@ -19,7 +143,44 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const loginBtn = document.getElementById("login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
     const statusEl = document.getElementById("status");
+    const userBox = document.getElementById("user-box");
+    const avatarEl = document.getElementById("avatar");
+    const nameEl = document.getElementById("discord-name");
+
+    function renderSession(session) {
+      const user = session?.user;
+      if (!user) {
+        userBox.classList.remove("active");
+        logoutBtn.classList.remove("active");
+        loginBtn.style.display = "block";
+        statusEl.textContent = "Bitte mit deinem Discord-Konto anmelden.";
+        return;
+      }
+
+      const meta = user.user_metadata || {};
+      const displayName =
+        meta.global_name ||
+        meta.full_name ||
+        meta.name ||
+        meta.preferred_username ||
+        user.user_metadata?.user_name ||
+        "Unbekannter Soldat";
+
+      nameEl.textContent = displayName;
+      if (meta.avatar_url) {
+        avatarEl.src = meta.avatar_url;
+        avatarEl.style.display = "block";
+      } else {
+        avatarEl.style.display = "none";
+      }
+
+      userBox.classList.add("active");
+      logoutBtn.classList.add("active");
+      loginBtn.style.display = "none";
+      statusEl.textContent = "Angemeldet über Discord.";
+    }
 
     loginBtn.addEventListener("click", async () => {
       const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -29,11 +190,13 @@
       if (error) statusEl.textContent = "Login-Fehler: " + error.message;
     });
 
-    supabaseClient.auth.getSession().then(({ data }) => {
-      if (data.session?.user) {
-        statusEl.textContent = "Angemeldet als: " + (data.session.user.email || data.session.user.id);
-      }
+    logoutBtn.addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      renderSession(null);
     });
+
+    supabaseClient.auth.getSession().then(({ data }) => renderSession(data.session));
+    supabaseClient.auth.onAuthStateChange((_event, session) => renderSession(session));
   </script>
 </body>
 </html>
