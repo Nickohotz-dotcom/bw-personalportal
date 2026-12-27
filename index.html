@@ -1,1 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BW Personalportal</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main id="app">
+    <h1>BW Personalportal</h1>
+    <button id="login-btn" type="button">Mit Discord anmelden</button>
+    <p id="status">Nicht angemeldet.</p>
+  </main>
 
+  <script>
+    const SUPABASE_URL = "DEINE_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "DEIN_SUPABASE_PUBLISHABLE_KEY";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginBtn = document.getElementById("login-btn");
+    const statusEl = document.getElementById("status");
+
+    loginBtn.addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "discord",
+        options: { redirectTo: window.location.origin }
+      });
+      if (error) statusEl.textContent = "Login-Fehler: " + error.message;
+    });
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      if (data.session?.user) {
+        statusEl.textContent = "Angemeldet als: " + (data.session.user.email || data.session.user.id);
+      }
+    });
+  </script>
+</body>
+</html>
