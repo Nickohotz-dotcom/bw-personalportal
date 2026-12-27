@@ -84,7 +84,7 @@
     .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
     .row:last-child { border-bottom: 0; }
     .label { color: var(--muted); }
-    .val { font-weight: 600; text-align: right; }
+    .val { font-weight: 600; text-align: right; word-break: break-word; }
 
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--warn-bg); color: var(--warn-text); }
     .pill.angenommen, .pill.gebucht { background: var(--ok-bg); color: var(--ok-text); }
@@ -98,6 +98,10 @@
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 14px;
     }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+
+    .msg-ok { color: var(--ok-text); margin-top: 10px; font-size: 14px; }
+    .msg-err { color: var(--err-text); margin-top: 10px; font-size: 14px; }
 
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .week-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
@@ -191,14 +195,18 @@
         <button class="btn btn-primary" data-tab="request-date" type="button">Neue Anfrage</button>
       </div>
 
+      <div id="global-err" class="msg-err" style="margin-bottom: 16px;"></div>
+
       <!-- Übersicht -->
       <section id="tab-overview" class="section active">
         <div class="grid-2">
           <div class="card">
             <h2 style="margin-top: 0;">Meine Akte</h2>
-            <div class="row"><span class="label">RP-Name</span><span id="ov-rp-name" class="val">–</span></div>
+            <div class="row"><span class="label">RP-Name</span><span id="ov-rp-name" class="val">Noch nicht angelegt</span></div>
+            <div class="row"><span class="label">Roblox-Name</span><span id="ov-roblox-name" class="val">–</span></div>
             <div class="row"><span class="label">Dienstgrad</span><span id="ov-rank" class="val">Rekrut</span></div>
             <div class="row"><span class="label">Dienststelle</span><span id="ov-unit" class="val">Keine Zuordnung</span></div>
+            <div class="row"><span class="label">Geburtstag</span><span id="ov-birthday" class="val">–</span></div>
             <div class="row"><span class="label">Qualifikationen</span><span id="ov-quals" class="val">–</span></div>
           </div>
           <div class="card">
@@ -240,31 +248,59 @@
       <section id="tab-request-date" class="section">
         <div class="card">
           <h2 style="margin-top: 0;">Gespräch oder Prüfung anfragen</h2>
+          <p style="color: var(--muted); margin-top: 4px;">RP-Name, Roblox-Name und Dienstgrad werden automatisch aus deiner Akte übernommen, sobald das Karrierecenter sie eingetragen hat.</p>
           <form id="request-form" class="form-grid">
-            <select id="req-category" required>
-              <option value="Gespräch">Beratungs- / Laufbahngespräch</option>
-              <option value="Prüfung">Prüfung (z. B. Fahrprüfung Kl. B)</option>
-              <option value="Fortbildung">Fortbildung / Lehrgang</option>
-            </select>
-            <input id="req-topic" placeholder="Anliegen (z. B. Fahrprüfung Kl. B)" required />
-            <input id="req-rp-name" placeholder="RP-Name" required />
-            <input id="req-roblox-name" placeholder="Roblox-Name" required />
-            <select id="req-rank" required>
-              <option value="Zivil">Zivil</option>
-              <option value="Schütze">Schütze</option>
-              <option value="Gefreiter" selected>Gefreiter</option>
-              <option value="Obergefreiter">Obergefreiter</option>
-              <option value="Unteroffizier">Unteroffizier</option>
-              <option value="Feldwebel">Feldwebel</option>
-              <option value="Leutnant">Leutnant</option>
-            </select>
-            <input id="req-date" type="datetime-local" />
-            <input id="req-duration" type="number" value="30" min="10" max="240" />
-            <input id="req-location" placeholder="Ort / Treffpunkt (optional)" />
-            <textarea id="req-notes" rows="3" placeholder="Weitere Informationen..." style="grid-column: 1 / -1;"></textarea>
+            <div>
+              <label for="req-category">Kategorie</label>
+              <select id="req-category" required>
+                <option value="Gespräch">Beratungs- / Laufbahngespräch</option>
+                <option value="Prüfung">Prüfung (z. B. Fahrprüfung Kl. B)</option>
+                <option value="Fortbildung">Fortbildung / Lehrgang</option>
+              </select>
+            </div>
+            <div>
+              <label for="req-topic">Anliegen</label>
+              <input id="req-topic" placeholder="z. B. Fahrprüfung Kl. B" required />
+            </div>
+            <div>
+              <label for="req-rp-name">RP-Name (automatisch aus Akte)</label>
+              <input id="req-rp-name" placeholder="RP-Name" required />
+            </div>
+            <div>
+              <label for="req-roblox-name">Roblox-Name (automatisch aus Akte)</label>
+              <input id="req-roblox-name" placeholder="Roblox-Name" required />
+            </div>
+            <div>
+              <label for="req-rank">Aktueller Dienstgrad</label>
+              <select id="req-rank" required>
+                <option value="Zivil">Zivil</option>
+                <option value="Schütze">Schütze</option>
+                <option value="Gefreiter" selected>Gefreiter</option>
+                <option value="Obergefreiter">Obergefreiter</option>
+                <option value="Unteroffizier">Unteroffizier</option>
+                <option value="Feldwebel">Feldwebel</option>
+                <option value="Leutnant">Leutnant</option>
+              </select>
+            </div>
+            <div>
+              <label for="req-date">Wunschdatum / Uhrzeit (optional)</label>
+              <input id="req-date" type="datetime-local" />
+            </div>
+            <div>
+              <label for="req-duration">Dauer (Minuten)</label>
+              <input id="req-duration" type="number" value="30" min="10" max="240" />
+            </div>
+            <div>
+              <label for="req-location">Ort / Treffpunkt (optional)</label>
+              <input id="req-location" placeholder="z. B. Kaserne Tor 1" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label for="req-notes">Weitere Informationen</label>
+              <textarea id="req-notes" rows="3" placeholder="Weitere Informationen..."></textarea>
+            </div>
             <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Anfrage stellen</button>
           </form>
-          <p id="req-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
+          <div id="req-msg"></div>
         </div>
       </section>
 
@@ -274,14 +310,16 @@
           <div class="card">
             <h2 style="margin-top: 0;">Stammdaten</h2>
             <div class="row"><span class="label">RP-Name</span><span id="file-rp-name" class="val">–</span></div>
+            <div class="row"><span class="label">Roblox-Name</span><span id="file-roblox-name" class="val">–</span></div>
             <div class="row"><span class="label">Dienstgrad</span><span id="file-rank" class="val">–</span></div>
             <div class="row"><span class="label">Dienststelle</span><span id="file-unit" class="val">–</span></div>
+            <div class="row"><span class="label">Geburtstag</span><span id="file-birthday" class="val">–</span></div>
             <div class="row"><span class="label">Qualifikationen</span><span id="file-quals" class="val">–</span></div>
             <div class="row"><span class="label">Supabase UID</span><span id="file-uid" class="val">–</span></div>
           </div>
           <div class="card">
-            <h2 style="margin-top: 0;">Verlauf</h2>
-            <p style="color: var(--muted);">Einträge werden durch das Karrierecenter gepflegt.</p>
+            <h2 style="margin-top: 0;">Hinweis zur Akte</h2>
+            <p style="color: var(--muted);">Nur das Karrierecenter kann Akten anlegen und bearbeiten. Gib deine Supabase-UID an das Karrierecenter weiter, damit deine Akte verknüpft wird.</p>
           </div>
         </div>
       </section>
@@ -314,12 +352,14 @@
           <form id="career-file-form" class="form-grid">
             <input id="target-user-id" placeholder="Supabase User-ID (UUID) des Soldaten" required />
             <input id="target-rp-name" placeholder="RP-Name" required />
+            <input id="target-roblox-name" placeholder="Roblox-Name" required />
             <input id="target-rank" placeholder="Dienstgrad" required />
             <input id="target-unit" placeholder="Dienststelle" required />
+            <input id="target-birthday" type="date" placeholder="Geburtstag" />
             <input id="target-quals" placeholder="Qualifikationen (z. B. Fahrprüfung Kl. B)" style="grid-column: 1 / -1;" />
             <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Akte speichern</button>
           </form>
-          <p id="career-file-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
+          <div id="career-file-msg"></div>
         </div>
       </section>
 
@@ -334,7 +374,7 @@
             <input id="slot-topic" value="Gespräch" placeholder="Art" style="grid-column: 1 / -1;" />
             <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Slot freigeben</button>
           </form>
-          <p id="slot-msg" style="color: var(--ok-text); margin-top: 10px;"></p>
+          <div id="slot-msg"></div>
         </div>
       </section>
     </main>
@@ -347,16 +387,32 @@
 
     let currentUser = null;
     let currentRole = "soldier";
+    let currentProfile = null;
     let myRequests = [];
     let currentFilter = "offen";
     let weekOffset = 0;
 
+    function setMsg(el, text, isErr = false) {
+      el.className = isErr ? "msg-err" : "msg-ok";
+      el.textContent = text;
+    }
+
     document.querySelectorAll(".group-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const list = document.getElementById(btn.dataset.group);
-        list.classList.toggle("open");
+        document.getElementById(btn.dataset.group).classList.toggle("open");
       });
     });
+
+    function applyAutofillToRequestForm() {
+      const fallbackName = currentUser?.user_metadata?.global_name || currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || "";
+      document.getElementById("req-rp-name").value = currentProfile?.rp_name || fallbackName;
+      document.getElementById("req-roblox-name").value = currentProfile?.roblox_name || "";
+      if (currentProfile?.rank) {
+        const sel = document.getElementById("req-rank");
+        const exists = Array.from(sel.options).some((o) => o.value === currentProfile.rank);
+        if (exists) sel.value = currentProfile.rank;
+      }
+    }
 
     function openTab(tab) {
       document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
@@ -364,6 +420,7 @@
       const activeBtn = document.querySelector(`.nav-item[data-tab="${tab}"], .nav-leaf[data-tab="${tab}"]`);
       document.getElementById("page-title").textContent = activeBtn ? activeBtn.textContent.trim() : "Portal";
       document.getElementById("page-eyebrow").textContent = "BW Personalportal";
+      if (tab === "request-date") applyAutofillToRequestForm();
       if (tab === "free-dates") loadCalendar();
     }
 
@@ -410,11 +467,19 @@
         .from("requests")
         .update({ status, reviewed_by: currentUser.id, reviewed_at: new Date().toISOString() })
         .eq("id", id);
-      if (!error) await loadRequests();
+      if (error) {
+        setMsg(document.getElementById("global-err"), "Fehler beim Entscheiden: " + error.message, true);
+        return;
+      }
+      await loadRequests();
     };
 
     async function loadRequests() {
-      const { data } = await supabaseClient.from("requests").select("*").eq("user_id", currentUser.id).order("created_at", { ascending: false });
+      const { data, error } = await supabaseClient.from("requests").select("*").eq("user_id", currentUser.id).order("created_at", { ascending: false });
+      if (error) {
+        setMsg(document.getElementById("global-err"), "Anfragen konnten nicht geladen werden: " + error.message, true);
+        return;
+      }
       myRequests = data || [];
       document.getElementById("ov-requests").innerHTML = myRequests.length
         ? myRequests.slice(0, 3).map((r) => `<div class="row"><span>${r.code} · ${r.topic}</span><span class="pill ${r.status}">${r.status}</span></div>`).join("")
@@ -422,10 +487,14 @@
       renderMyRequests();
 
       if (currentRole === "career_center") {
-        const { data: all } = await supabaseClient.from("requests").select("*").order("created_at", { ascending: false });
-        document.getElementById("career-requests-list").innerHTML = (all || []).length
-          ? all.map((r) => renderRequestCard(r, true)).join("")
-          : `<p style="color:var(--muted);">Keine Anfragen vorhanden.</p>`;
+        const { data: all, error: allErr } = await supabaseClient.from("requests").select("*").order("created_at", { ascending: false });
+        if (allErr) {
+          document.getElementById("career-requests-list").innerHTML = `<p class="msg-err">${allErr.message}</p>`;
+        } else {
+          document.getElementById("career-requests-list").innerHTML = (all || []).length
+            ? all.map((r) => renderRequestCard(r, true)).join("")
+            : `<p style="color:var(--muted);">Keine Anfragen vorhanden.</p>`;
+        }
       }
     }
 
@@ -464,9 +533,13 @@
     }
 
     window.bookSlot = async (id) => {
-      const rpName = document.getElementById("ov-rp-name").textContent;
+      const rpName = currentProfile?.rp_name || document.getElementById("side-name").textContent;
       const { error } = await supabaseClient.from("appointments").update({ status: "gebucht", booked_by: currentUser.id, booked_rp_name: rpName }).eq("id", id);
-      if (!error) await loadCalendar();
+      if (error) {
+        setMsg(document.getElementById("global-err"), "Buchungsfehler: " + error.message, true);
+        return;
+      }
+      await loadCalendar();
     };
 
     document.getElementById("prev-week").addEventListener("click", () => { weekOffset--; loadCalendar(); });
@@ -474,9 +547,11 @@
 
     document.getElementById("request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const msgEl = document.getElementById("req-msg");
       const code = "A-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
       const { error } = await supabaseClient.from("requests").insert({
-        user_id: currentUser.id, code,
+        user_id: currentUser.id,
+        code,
         category: document.getElementById("req-category").value,
         topic: document.getElementById("req-topic").value.trim(),
         rp_name: document.getElementById("req-rp-name").value.trim(),
@@ -487,24 +562,43 @@
         location: document.getElementById("req-location").value.trim() || null,
         notes: document.getElementById("req-notes").value.trim() || null
       });
-      document.getElementById("req-msg").textContent = error ? "Fehler: " + error.message : "Anfrage gestellt.";
-      if (!error) { e.target.reset(); await loadRequests(); }
+      if (error) {
+        setMsg(msgEl, "Fehler beim Absenden: " + error.message, true);
+        return;
+      }
+      setMsg(msgEl, "Anfrage erfolgreich gestellt (" + code + ").", false);
+      document.getElementById("req-topic").value = "";
+      document.getElementById("req-notes").value = "";
+      await loadRequests();
     });
 
     document.getElementById("career-file-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const { error } = await supabaseClient.from("profiles").upsert({
+      const msgEl = document.getElementById("career-file-msg");
+      const payload = {
         id: document.getElementById("target-user-id").value.trim(),
         rp_name: document.getElementById("target-rp-name").value.trim(),
+        roblox_name: document.getElementById("target-roblox-name").value.trim(),
         rank: document.getElementById("target-rank").value.trim(),
         unit: document.getElementById("target-unit").value.trim(),
+        birthday: document.getElementById("target-birthday").value || "",
         qualifications: document.getElementById("target-quals").value.trim()
-      }, { onConflict: "id" });
-      document.getElementById("career-file-msg").textContent = error ? "Fehler: " + error.message : "Akte gespeichert.";
+      };
+      const { error } = await supabaseClient.from("profiles").upsert(payload, { onConflict: "id" });
+      if (error) {
+        setMsg(msgEl, "Fehler beim Speichern: " + error.message, true);
+        return;
+      }
+      setMsg(msgEl, "Akte gespeichert.", false);
+      if (payload.id === currentUser.id) {
+        currentProfile = { ...currentProfile, ...payload };
+        renderProfile();
+      }
     });
 
     document.getElementById("slot-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const msgEl = document.getElementById("slot-msg");
       const { error } = await supabaseClient.from("appointments").insert({
         slot_date: document.getElementById("slot-date").value,
         slot_time: document.getElementById("slot-time").value,
@@ -512,9 +606,45 @@
         staff_name: document.getElementById("slot-staff").value.trim(),
         topic: document.getElementById("slot-topic").value.trim()
       });
-      document.getElementById("slot-msg").textContent = error ? "Fehler: " + error.message : "Slot freigegeben.";
-      if (!error) e.target.reset();
+      if (error) {
+        setMsg(msgEl, "Fehler: " + error.message, true);
+        return;
+      }
+      setMsg(msgEl, "Slot freigegeben.", false);
+      e.target.reset();
     });
+
+    function renderProfile() {
+      const discordName = currentUser?.user_metadata?.global_name || currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name || "Soldat";
+      const rp = currentProfile?.rp_name || "Noch nicht angelegt";
+      const roblox = currentProfile?.roblox_name || "–";
+      const rank = currentProfile?.rank || "Rekrut";
+      const unit = currentProfile?.unit || "Keine Zuordnung";
+      const birthday = currentProfile?.birthday || "–";
+      const quals = currentProfile?.qualifications || "–";
+
+      document.getElementById("page-title").textContent = "Moin, " + (currentProfile?.rp_name || discordName);
+      document.getElementById("side-name").textContent = discordName;
+      document.getElementById("side-role").textContent = currentRole === "career_center" ? "Karrierecenter" : "Soldat";
+      document.getElementById("career-nav-wrap").style.display = currentRole === "career_center" ? "block" : "none";
+
+      document.getElementById("ov-rp-name").textContent = rp;
+      document.getElementById("ov-roblox-name").textContent = roblox;
+      document.getElementById("ov-rank").textContent = rank;
+      document.getElementById("ov-unit").textContent = unit;
+      document.getElementById("ov-birthday").textContent = birthday;
+      document.getElementById("ov-quals").textContent = quals;
+
+      document.getElementById("file-rp-name").textContent = rp;
+      document.getElementById("file-roblox-name").textContent = roblox;
+      document.getElementById("file-rank").textContent = rank;
+      document.getElementById("file-unit").textContent = unit;
+      document.getElementById("file-birthday").textContent = birthday;
+      document.getElementById("file-quals").textContent = quals;
+      document.getElementById("file-uid").textContent = currentUser.id;
+
+      applyAutofillToRequestForm();
+    }
 
     async function loadPortal(session) {
       const user = session?.user;
@@ -524,32 +654,21 @@
         return;
       }
       currentUser = user;
+      document.getElementById("global-err").textContent = "";
       document.getElementById("login-view").style.display = "none";
       document.getElementById("app-view").classList.add("active");
 
       const meta = user.user_metadata || {};
-      const name = meta.global_name || meta.full_name || meta.name || "Soldat";
-      document.getElementById("page-title").textContent = "Moin, " + name;
-      document.getElementById("side-name").textContent = name;
-      document.getElementById("file-uid").textContent = user.id;
       if (meta.avatar_url) document.getElementById("avatar").src = meta.avatar_url;
 
-      const { data: profile } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
-      currentRole = profile?.role || "soldier";
-      document.getElementById("side-role").textContent = currentRole === "career_center" ? "Karrierecenter" : "Soldat";
-      document.getElementById("career-nav-wrap").style.display = currentRole === "career_center" ? "block" : "none";
+      const { data: profile, error } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      if (error) {
+        setMsg(document.getElementById("global-err"), "Profil-Fehler: " + error.message, true);
+      }
+      currentProfile = profile || null;
+      currentRole = profile?.role === "career_center" ? "career_center" : "soldier";
 
-      const rp = profile?.rp_name || name;
-      const rank = profile?.rank || "Rekrut";
-      const unit = profile?.unit || "Keine Zuordnung";
-      const quals = profile?.qualifications || "–";
-      ["ov", "file"].forEach((prefix) => {
-        document.getElementById(`${prefix}-rp-name`).textContent = rp;
-        document.getElementById(`${prefix}-rank`).textContent = rank;
-        document.getElementById(`${prefix}-unit`).textContent = unit;
-        document.getElementById(`${prefix}-quals`).textContent = quals;
-      });
-
+      renderProfile();
       await loadRequests();
       await loadCalendar();
     }
