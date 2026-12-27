@@ -10,17 +10,17 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0c100d;
-      --sidebar: #111713;
-      --card: #151d17;
-      --card-2: #1b251e;
-      --line: #2d3b31;
-      --line-brass: rgba(182, 168, 114, 0.34);
-      --text: #edf1ec;
+      --bg: #0b0f0c;
+      --sidebar: #101612;
+      --card: #151e18;
+      --card-2: #1c261f;
+      --line: #2d3c31;
+      --brass: #c5b882;
+      --line-brass: rgba(197, 184, 130, 0.35);
+      --text: #eef2ed;
       --muted: #9aa99e;
       --accent: #7a8b55;
       --accent-hover: #8ea163;
-      --brass: #c5b882;
       --ok-bg: rgba(122, 139, 85, 0.22);
       --ok-text: #dce8be;
       --warn-bg: rgba(197, 184, 130, 0.16);
@@ -36,7 +36,7 @@
       background:
         linear-gradient(90deg, rgba(122, 139, 85, 0.04) 1px, transparent 1px),
         linear-gradient(rgba(122, 139, 85, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at top right, #1d2820, var(--bg));
+        radial-gradient(circle at top right, #1d2921, var(--bg));
       background-size: 36px 36px, 36px 36px, auto;
       color: var(--text);
       font-family: "Inter", system-ui, sans-serif;
@@ -47,7 +47,6 @@
       letter-spacing: -0.015em;
     }
 
-    /* Login */
     .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
     .login-card {
       position: relative;
@@ -61,36 +60,34 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
     }
     .login-card::after {
-      content: "VS-N // RP-PORTAL";
+      content: "BW // VS-N";
       position: absolute;
       top: 14px;
       right: 16px;
       font-size: 10px;
       letter-spacing: 0.16em;
       color: var(--brass);
-      opacity: 0.85;
     }
 
-    /* App Layout */
     .app { display: none; min-height: 100vh; }
-    .app.active { display: grid; grid-template-columns: 272px 1fr; }
+    .app.active { display: grid; grid-template-columns: 278px 1fr; }
 
     aside {
       background: var(--sidebar);
       border-right: 1px solid var(--line);
-      padding: 22px 14px;
+      padding: 20px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .brand-box {
       border: 1px solid var(--line-brass);
-      background: rgba(122, 139, 85, 0.08);
+      background: rgba(122, 139, 85, 0.09);
       border-radius: 10px;
       padding: 12px 14px;
     }
-    .brand-title { font-size: 20px; margin: 0; text-transform: uppercase; letter-spacing: 0.04em; }
-    .brand-sub { font-size: 11px; color: var(--brass); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 3px; }
+    .brand-title { font-size: 19px; margin: 0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .brand-sub { font-size: 11px; color: var(--brass); letter-spacing: 0.09em; text-transform: uppercase; margin-top: 3px; }
 
     .group-btn, .nav-item, .nav-leaf {
       width: 100%;
@@ -99,15 +96,29 @@
       color: var(--muted);
       border: 1px solid transparent;
       border-radius: 9px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .group-btn { font-weight: 600; color: var(--text); margin-top: 4px; text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; }
-    .sub-list { display: none; flex-direction: column; gap: 4px; padding-left: 10px; border-left: 1px solid var(--line); margin-left: 8px; }
+    .group-btn {
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 4px;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .sub-list {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+      margin-left: 8px;
+    }
     .sub-list.open { display: flex; }
     .nav-item:hover, .nav-leaf:hover { background: rgba(122, 139, 85, 0.12); color: var(--text); }
     .nav-item.active, .nav-leaf.active {
@@ -120,16 +131,16 @@
     .profile-mini { display: flex; align-items: center; gap: 10px; }
     .avatar { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--card-2); border: 1px solid var(--line-brass); }
 
-    main { padding: 28px 34px; max-width: 1340px; width: 100%; }
+    main { padding: 28px 34px; max-width: 1360px; width: 100%; }
     .topbar {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
     }
     .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); margin-bottom: 6px; }
-    h1 { margin: 0; font-size: 33px; }
+    h1 { margin: 0; font-size: 32px; }
 
     .btn { border: 0; border-radius: 9px; padding: 10px 15px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: #0f1410; }
+    .btn-primary { background: var(--accent); color: #0e130f; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
     .btn-accept { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(122, 139, 85, 0.55); }
@@ -137,7 +148,6 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .card {
-      position: relative;
       background: var(--card);
       border: 1px solid var(--line);
       border-top: 2px solid rgba(122, 139, 85, 0.65);
@@ -145,7 +155,7 @@
       padding: 24px;
     }
 
-    .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+    .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
     .row:last-child { border-bottom: 0; }
     .label { color: var(--muted); }
     .val { font-weight: 600; text-align: right; word-break: break-word; }
@@ -166,6 +176,15 @@
 
     .msg-ok { color: var(--ok-text); margin-top: 10px; font-size: 14px; }
     .msg-err { color: var(--err-text); margin-top: 10px; font-size: 14px; }
+    .diag-box {
+      border: 1px solid var(--line-brass);
+      background: rgba(197, 184, 130, 0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      display: none;
+    }
 
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .week-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
@@ -192,7 +211,7 @@
     <div class="login-card">
       <div class="eyebrow">Bundeswehr Roleplay · Personalwesen</div>
       <h1 style="font-size: 28px; margin-bottom: 8px;">BW Personalportal</h1>
-      <p style="color: var(--muted); margin: 0 0 20px;">Authentifizierung über Discord zur Einsicht von Dienstakte, Terminen und Laufbahnanträgen.</p>
+      <p style="color: var(--muted); margin: 0 0 20px;">Anmeldung über Discord für Dienstakten, Termine, Lizenzen und Karrierecenter.</p>
       <button id="login-btn" class="btn btn-primary" style="width: 100%;" type="button">Mit Discord anmelden</button>
       <div id="login-msg" class="msg-err"></div>
     </div>
@@ -234,7 +253,8 @@
         <button class="group-btn" data-group="grp-career" type="button">▾ Karrierecenter</button>
         <div id="grp-career" class="sub-list open">
           <button class="nav-item" data-tab="career-requests" type="button">Anfragen prüfen</button>
-          <button class="nav-item" data-tab="career-files" type="button">Akten verwalten</button>
+          <button class="nav-item" data-tab="career-files" type="button">Akten anlegen &amp; pflegen</button>
+          <button class="nav-item" data-tab="career-licenses" type="button">Führerscheine &amp; Lizenzen</button>
           <button class="nav-item" data-tab="career-slots" type="button">Slots einstellen</button>
         </div>
       </div>
@@ -254,14 +274,16 @@
     <main>
       <div class="topbar">
         <div>
-          <div id="page-eyebrow" class="eyebrow">Dienststelle · Übersicht</div>
-          <h1 id="page-title">Moin</h1>
+          <div class="eyebrow">Dienststelle · Personalportal</div>
+          <h1 id="page-title">Übersicht</h1>
         </div>
         <button class="btn btn-primary" data-tab="request-date" type="button">Neue Anfrage</button>
       </div>
 
+      <div id="diag-box" class="diag-box"></div>
       <div id="global-err" class="msg-err" style="margin-bottom: 16px;"></div>
 
+      <!-- Übersicht -->
       <section id="tab-overview" class="section active">
         <div class="grid-2">
           <div class="card">
@@ -281,6 +303,7 @@
         </div>
       </section>
 
+      <!-- Termine -->
       <section id="tab-free-dates" class="section">
         <div class="week-bar">
           <button id="prev-week" class="btn btn-ghost" type="button">← Vorherige Woche</button>
@@ -416,6 +439,7 @@
         </div>
       </section>
 
+      <!-- Meine Akte -->
       <section id="tab-my-file" class="section">
         <div class="grid-2">
           <div class="card">
@@ -431,11 +455,12 @@
           </div>
           <div class="card">
             <h2 style="margin-top: 0;">Hinweis zur Akte</h2>
-            <p style="color: var(--muted);">Nur das Karrierecenter und der Projektinhaber können Akten anlegen und bearbeiten. Löschen ist exklusiv dem Projektinhaber vorbehalten.</p>
+            <p style="color: var(--muted);">Akten werden durch Karrierecenter und Projektinhaber gepflegt. Löschen ist exklusiv dem Projektinhaber vorbehalten.</p>
           </div>
         </div>
       </section>
 
+      <!-- Ausbildung & Dienst -->
       <section id="tab-exams" class="section">
         <div class="card"><h2 style="margin-top: 0;">Meine Theorieprüfungen</h2><p style="color: var(--muted);">Keine freigegebenen Prüfungen vorhanden.</p></div>
       </section>
@@ -444,7 +469,7 @@
       </section>
       <section id="tab-regulations" class="section">
         <div class="card">
-          <h2 style="margin-top: 0;">Dienstvorschriften (Platzhalter)</h2>
+          <h2 style="margin-top: 0;">Dienstvorschriften</h2>
           <div class="grid-2">
             <div class="req-card"><strong>DV 01 · Allgemeiner Dienstbetrieb</strong><p style="color:var(--muted);margin:6px 0 0;">Vorschau ohne PDF-Export.</p></div>
             <div class="req-card"><strong>DV 02 · Personalführung</strong><p style="color:var(--muted);margin:6px 0 0;">Vorschau ohne PDF-Export.</p></div>
@@ -452,6 +477,7 @@
         </div>
       </section>
 
+      <!-- Karrierecenter -->
       <section id="tab-career-requests" class="section">
         <div class="card"><h2 style="margin-top: 0;">Anfragen prüfen</h2><div id="career-requests-list"></div></div>
       </section>
@@ -461,13 +487,18 @@
           <div class="card">
             <h2 style="margin-top: 0;">Akte anlegen / bearbeiten</h2>
             <form id="career-file-form" class="form-grid">
-              <input id="target-user-id" placeholder="Supabase User-ID (UUID) des Soldaten" required />
+              <input id="target-user-id" placeholder="Supabase User-ID (UUID)" required />
+              <select id="target-role">
+                <option value="soldier">soldier</option>
+                <option value="career_center">career_center</option>
+                <option value="project_owner">project_owner</option>
+              </select>
               <input id="target-rp-name" placeholder="RP-Name" required />
               <input id="target-roblox-name" placeholder="Roblox-Name" required />
               <input id="target-rank" placeholder="Dienstgrad (z. B. Gefreiter)" required />
-              <input id="target-unit" placeholder="Dienststelle (z. B. Pioniere)" required />
+              <input id="target-unit" placeholder="Dienststelle (z. B. MAD / Pioniere)" required />
               <input id="target-birthday" type="date" />
-              <input id="target-licenses" placeholder="Führerscheine (z. B. Klasse B, Klasse C)" style="grid-column: 1 / -1;" />
+              <input id="target-licenses" placeholder="Führerscheine (z. B. Klasse B, Klasse C)" />
               <input id="target-quals" placeholder="Qualifikationen (z. B. AGA, Ersthelfer)" style="grid-column: 1 / -1;" />
               <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Akte speichern</button>
             </form>
@@ -476,9 +507,21 @@
 
           <div class="card">
             <h2 style="margin-top: 0;">Alle Akten</h2>
-            <p style="color: var(--muted); margin-top: 4px;">Bearbeiten für Karrierecenter &amp; Projektinhaber, Löschen nur für Projektinhaber.</p>
             <div id="all-profiles-list"></div>
           </div>
+        </div>
+      </section>
+
+      <section id="tab-career-licenses" class="section">
+        <div class="card">
+          <h2 style="margin-top: 0;">Führerscheine &amp; Lizenzen ausstellen</h2>
+          <p style="color: var(--muted);">Schnellzuordnung für Fahrberechtigungen und Prüfungsnachweise auf einer bestehenden Akte.</p>
+          <form id="license-form" class="form-grid">
+            <select id="lic-user-id" required></select>
+            <input id="lic-value" placeholder="z. B. Klasse B, Klasse C, Theorie bestanden" required />
+            <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Lizenz auf Akte speichern</button>
+          </form>
+          <div id="lic-msg"></div>
         </div>
       </section>
 
@@ -489,7 +532,7 @@
             <input id="slot-date" type="date" required />
             <input id="slot-time" type="time" value="19:00" required />
             <input id="slot-area" value="Karrierecenter" placeholder="Bereich" required />
-            <input id="slot-staff" placeholder="Bearbeiter (z. B. Feldwebel Müller)" required />
+            <input id="slot-staff" placeholder="Bearbeiter (z. B. Oberst Müller)" required />
             <input id="slot-topic" value="Gespräch" placeholder="Art" style="grid-column: 1 / -1;" />
             <button class="btn btn-primary" type="submit" style="grid-column: 1 / -1;">Slot freigeben</button>
           </form>
@@ -502,6 +545,7 @@
   <script>
     const SUPABASE_URL = "https://mgefqdonwycxcimdupge.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_1hHUNMqkJxaiVERflcE8Tw_024sqpu4";
+    const PROJECT_OWNER_UID = "6720e1e5-4266-456b-bfc9-c30dacafff1e";
     const REDIRECT_ORIGIN = "https://bw-personalportal-6t4s.vercel.app/";
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -553,7 +597,7 @@
       document.getElementById("page-title").textContent = activeBtn ? activeBtn.textContent.trim() : "Portal";
       if (tab === "request-date") applyAutofillToRequestForm();
       if (tab === "free-dates") loadCalendar();
-      if (tab === "career-files") loadAllProfiles();
+      if (tab === "career-files" || tab === "career-licenses") loadAllProfiles();
     }
 
     document.querySelectorAll("[data-tab]").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
@@ -630,6 +674,7 @@
       const p = allProfiles.find((x) => x.id === id);
       if (!p) return;
       document.getElementById("target-user-id").value = p.id || "";
+      document.getElementById("target-role").value = p.role || "soldier";
       document.getElementById("target-rp-name").value = p.rp_name || "";
       document.getElementById("target-roblox-name").value = p.roblox_name || "";
       document.getElementById("target-rank").value = p.rank || "";
@@ -637,6 +682,7 @@
       document.getElementById("target-birthday").value = p.birthday || "";
       document.getElementById("target-licenses").value = p.driver_licenses || "";
       document.getElementById("target-quals").value = p.qualifications || "";
+      openTab("career-files");
     };
 
     window.deleteProfile = async (id) => {
@@ -659,6 +705,9 @@
         return;
       }
       allProfiles = data || [];
+      const licSelect = document.getElementById("lic-user-id");
+      licSelect.innerHTML = allProfiles.map((p) => `<option value="${p.id}">${p.rp_name || p.id} (${p.rank || "Rekrut"})</option>`).join("");
+
       el.innerHTML = allProfiles.length ? allProfiles.map((p) => `
         <div class="req-card">
           <div class="req-head">
@@ -756,6 +805,7 @@
       const msgEl = document.getElementById("career-file-msg");
       const payload = {
         id: document.getElementById("target-user-id").value.trim(),
+        role: document.getElementById("target-role").value,
         rp_name: document.getElementById("target-rp-name").value.trim(),
         roblox_name: document.getElementById("target-roblox-name").value.trim(),
         rank: document.getElementById("target-rank").value.trim(),
@@ -772,8 +822,23 @@
       setMsg(msgEl, "Akte gespeichert.", false);
       if (payload.id === currentUser.id) {
         currentProfile = { ...currentProfile, ...payload };
+        currentRole = payload.role;
         renderProfile();
       }
+      await loadAllProfiles();
+    });
+
+    document.getElementById("license-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("lic-msg");
+      const userId = document.getElementById("lic-user-id").value;
+      const licenses = document.getElementById("lic-value").value.trim();
+      const { error } = await supabaseClient.from("profiles").update({ driver_licenses: licenses }).eq("id", userId);
+      if (error) {
+        setMsg(msgEl, "Fehler: " + error.message, true);
+        return;
+      }
+      setMsg(msgEl, "Führerscheine/Lizenzen aktualisiert.", false);
       await loadAllProfiles();
     });
 
@@ -850,11 +915,18 @@
       if (meta.avatar_url) document.getElementById("avatar").src = meta.avatar_url;
 
       const { data: profile, error } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
-      if (error) {
-        setMsg(document.getElementById("global-err"), "Profil-Fehler: " + error.message, true);
+      const diag = document.getElementById("diag-box");
+      if (error || !profile) {
+        diag.style.display = "block";
+        diag.innerHTML = `<strong>Diagnose:</strong> UID <code>${user.id}</code> · Profil nicht lesbar oder leer${error ? ` (${error.message})` : ""}. Prüfe die RLS-SELECT-Policy auf <code>public.profiles</code>.`;
+      } else {
+        diag.style.display = "none";
       }
+
       currentProfile = profile || null;
-      currentRole = ["career_center", "project_owner"].includes(profile?.role) ? profile.role : "soldier";
+      currentRole = ["career_center", "project_owner"].includes(profile?.role)
+        ? profile.role
+        : (user.id === PROJECT_OWNER_UID && !error ? "project_owner" : "soldier");
 
       renderProfile();
       await loadRequests();
