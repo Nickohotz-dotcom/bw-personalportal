@@ -42,100 +42,41 @@
       font-family: "Inter", system-ui, sans-serif;
     }
 
-    h1, h2, h3, .brand-title {
-      font-family: "Space Grotesk", "Inter", sans-serif;
-      letter-spacing: -0.015em;
-    }
-
+    h1, h2, h3, .brand-title { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -0.015em; }
     .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
     .login-card {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--accent);
-      border-radius: 14px;
-      padding: 34px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      position: relative; width: 100%; max-width: 460px; background: var(--card);
+      border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 14px; padding: 34px;
     }
     .login-card::after {
-      content: "BW // VS-N";
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--brass);
+      content: "BW // VS-N"; position: absolute; top: 14px; right: 16px;
+      font-size: 10px; letter-spacing: 0.16em; color: var(--brass);
     }
 
     .app { display: none; min-height: 100vh; }
     .app.active { display: grid; grid-template-columns: 278px 1fr; }
-
-    aside {
-      background: var(--sidebar);
-      border-right: 1px solid var(--line);
-      padding: 20px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .brand-box {
-      border: 1px solid var(--line-brass);
-      background: rgba(122, 139, 85, 0.09);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
+    aside { background: var(--sidebar); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .brand-box { border: 1px solid var(--line-brass); background: rgba(122, 139, 85, 0.09); border-radius: 10px; padding: 12px 14px; }
     .brand-title { font-size: 19px; margin: 0; text-transform: uppercase; letter-spacing: 0.05em; }
     .brand-sub { font-size: 11px; color: var(--brass); letter-spacing: 0.09em; text-transform: uppercase; margin-top: 3px; }
 
     .group-btn, .nav-item, .nav-leaf {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 9px 12px;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      width: 100%; text-align: left; background: transparent; color: var(--muted);
+      border: 1px solid transparent; border-radius: 9px; padding: 9px 12px; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .group-btn {
-      font-weight: 600;
-      color: var(--text);
-      margin-top: 4px;
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-    }
-    .sub-list {
-      display: none;
-      flex-direction: column;
-      gap: 3px;
-      padding-left: 10px;
-      border-left: 1px solid var(--line);
-      margin-left: 8px;
-    }
+    .group-btn { font-weight: 600; color: var(--text); margin-top: 4px; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; }
+    .sub-list { display: none; flex-direction: column; gap: 3px; padding-left: 10px; border-left: 1px solid var(--line); margin-left: 8px; }
     .sub-list.open { display: flex; }
     .nav-item:hover, .nav-leaf:hover { background: rgba(122, 139, 85, 0.12); color: var(--text); }
-    .nav-item.active, .nav-leaf.active {
-      background: rgba(122, 139, 85, 0.24);
-      border-color: var(--line-brass);
-      color: var(--text);
-    }
+    .nav-item.active, .nav-leaf.active { background: rgba(122, 139, 85, 0.24); border-color: var(--line-brass); color: var(--text); }
 
     .sidebar-footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .profile-mini { display: flex; align-items: center; gap: 10px; }
     .avatar { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--card-2); border: 1px solid var(--line-brass); }
 
     main { padding: 28px 34px; max-width: 1360px; width: 100%; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
     .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); margin-bottom: 6px; }
     h1 { margin: 0; font-size: 32px; }
 
@@ -147,14 +88,7 @@
     .btn-reject { background: var(--err-bg); color: var(--err-text); border: 1px solid rgba(176, 72, 72, 0.55); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 2px solid rgba(122, 139, 85, 0.65);
-      border-radius: 14px;
-      padding: 24px;
-    }
-
+    .card { background: var(--card); border: 1px solid var(--line); border-top: 2px solid rgba(122, 139, 85, 0.65); border-radius: 14px; padding: 24px; }
     .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
     .row:last-child { border-bottom: 0; }
     .label { color: var(--muted); }
@@ -166,25 +100,12 @@
 
     .section { display: none; }
     .section.active { display: block; }
-
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 9px;
-      border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 14px;
-    }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 14px; }
     label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brass); margin-bottom: 5px; }
-
     .msg-ok { color: var(--ok-text); margin-top: 10px; font-size: 14px; }
     .msg-err { color: var(--err-text); margin-top: 10px; font-size: 14px; }
-    .diag-box {
-      border: 1px solid var(--line-brass);
-      background: rgba(197, 184, 130, 0.08);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      font-size: 13px;
-      display: none;
-    }
+    .diag-box { border: 1px solid var(--line-brass); background: rgba(197, 184, 130, 0.08); border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: 13px; display: none; }
 
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .week-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
@@ -333,7 +254,6 @@
       <section id="tab-request-date" class="section">
         <div class="card">
           <h2 style="margin-top: 0;">Gespräch oder Prüfung anfragen</h2>
-          <p style="color: var(--muted); margin-top: 4px;">RP-Name, Roblox-Name und Dienstgrad werden automatisch aus deiner Akte übernommen.</p>
           <form id="request-form" class="form-grid">
             <div>
               <label for="req-category">Kategorie</label>
@@ -452,11 +372,11 @@
             <div class="row"><span class="label">Geburtstag</span><span id="file-birthday" class="val">–</span></div>
             <div class="row"><span class="label">Führerscheine</span><span id="file-licenses" class="val">–</span></div>
             <div class="row"><span class="label">Qualifikationen</span><span id="file-quals" class="val">–</span></div>
-            <div class="row"><span class="label">Supabase UID</span><span id="file-uid" class="val">–</span></div>
+            <div class="row"><span class="label">Akten-ID</span><span id="file-uid" class="val">–</span></div>
           </div>
           <div class="card">
             <h2 style="margin-top: 0;">Hinweis zur Akte</h2>
-            <p style="color: var(--muted);">Akten werden über die Supabase-UID verknüpft und zusätzlich mit Discord-ID und Roblox-ID geführt. Löschen ist exklusiv dem Projektinhaber vorbehalten.</p>
+            <p style="color: var(--muted);">Normale Akten brauchen keine Auth-UID. Nur für Ausbilder/Login-Konten wird die Auth-UID eingetragen.</p>
           </div>
         </div>
       </section>
@@ -486,7 +406,7 @@
           <div class="card">
             <h2 style="margin-top: 0;">Akte anlegen / bearbeiten</h2>
             <form id="career-file-form" class="form-grid">
-              <input id="target-user-id" placeholder="Supabase User-ID (UUID)" required />
+              <input id="target-user-id" placeholder="Auth-UID (optional – nur für Ausbilder/Login)" />
               <select id="target-role">
                 <option value="soldier">soldier</option>
                 <option value="career_center">career_center</option>
@@ -517,7 +437,6 @@
       <section id="tab-career-licenses" class="section">
         <div class="card">
           <h2 style="margin-top: 0;">Führerscheine &amp; Lizenzen ausstellen</h2>
-          <p style="color: var(--muted);">Schnellzuordnung für Fahrberechtigungen und Prüfungsnachweise auf einer bestehenden Akte.</p>
           <form id="license-form" class="form-grid">
             <select id="lic-user-id" required></select>
             <input id="lic-value" placeholder="z. B. Klasse B, Klasse C, Theorie bestanden" required />
@@ -551,12 +470,7 @@
     const REDIRECT_ORIGIN = "https://bw-personalportal-6t4s.vercel.app/";
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-        flowType: "pkce"
-      }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
     });
 
     let currentUser = null;
@@ -576,9 +490,7 @@
     }
 
     document.querySelectorAll(".group-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.getElementById(btn.dataset.group).classList.toggle("open");
-      });
+      btn.addEventListener("click", () => document.getElementById(btn.dataset.group).classList.toggle("open"));
     });
 
     function applyAutofillToRequestForm() {
@@ -587,8 +499,7 @@
       document.getElementById("req-roblox-name").value = currentProfile?.roblox_name || "";
       if (currentProfile?.rank) {
         const sel = document.getElementById("req-rank");
-        const exists = Array.from(sel.options).some((o) => o.value === currentProfile.rank);
-        if (exists) sel.value = currentProfile.rank;
+        if (Array.from(sel.options).some((o) => o.value === currentProfile.rank)) sel.value = currentProfile.rank;
       }
     }
 
@@ -603,7 +514,6 @@
     }
 
     document.querySelectorAll("[data-tab]").forEach((btn) => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
-
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -636,34 +546,25 @@
 
     function renderMyRequests() {
       const list = currentFilter === "alle" ? myRequests : myRequests.filter((r) => r.status === currentFilter);
-      const el = document.getElementById("my-requests-list");
-      el.innerHTML = list.length ? list.map((r) => renderRequestCard(r, false)).join("") : `<p style="color:var(--muted);">Keine Einträge in dieser Auswahl.</p>`;
+      document.getElementById("my-requests-list").innerHTML = list.length
+        ? list.map((r) => renderRequestCard(r, false)).join("")
+        : `<p style="color:var(--muted);">Keine Einträge in dieser Auswahl.</p>`;
     }
 
     window.decideRequest = async (id, status) => {
-      const { error } = await supabaseClient
-        .from("requests")
-        .update({ status, reviewed_by: currentUser.id, reviewed_at: new Date().toISOString() })
-        .eq("id", id);
-      if (error) {
-        setMsg(document.getElementById("global-err"), "Fehler beim Entscheiden: " + error.message, true);
-        return;
-      }
+      const { error } = await supabaseClient.from("requests").update({ status, reviewed_by: currentUser.id, reviewed_at: new Date().toISOString() }).eq("id", id);
+      if (error) return setMsg(document.getElementById("global-err"), "Fehler: " + error.message, true);
       await loadRequests();
     };
 
     async function loadRequests() {
       const { data, error } = await supabaseClient.from("requests").select("*").eq("user_id", currentUser.id).order("created_at", { ascending: false });
-      if (error) {
-        setMsg(document.getElementById("global-err"), "Anfragen konnten nicht geladen werden: " + error.message, true);
-        return;
-      }
+      if (error) return setMsg(document.getElementById("global-err"), "Anfragen-Fehler: " + error.message, true);
       myRequests = data || [];
       document.getElementById("ov-requests").innerHTML = myRequests.length
         ? myRequests.slice(0, 3).map((r) => `<div class="row"><span>${r.code} · ${r.topic}</span><span class="pill ${r.status}">${r.status}</span></div>`).join("")
         : `<p style="color:var(--muted);margin:0;">Noch keine Anfragen gestellt.</p>`;
       renderMyRequests();
-
       if (isStaff()) {
         const { data: all, error: allErr } = await supabaseClient.from("requests").select("*").order("created_at", { ascending: false });
         document.getElementById("career-requests-list").innerHTML = allErr
@@ -692,10 +593,7 @@
     window.deleteProfile = async (id) => {
       if (!confirm("Diese Akte wirklich unwiderruflich löschen?")) return;
       const { error } = await supabaseClient.from("profiles").delete().eq("id", id);
-      if (error) {
-        setMsg(document.getElementById("career-file-msg"), "Löschen fehlgeschlagen: " + error.message, true);
-        return;
-      }
+      if (error) return setMsg(document.getElementById("career-file-msg"), "Löschen fehlgeschlagen: " + error.message, true);
       setMsg(document.getElementById("career-file-msg"), "Akte gelöscht.", false);
       await loadAllProfiles();
     };
@@ -706,8 +604,7 @@
         ? allProfiles.filter((p) => [p.rp_name, p.roblox_name, p.roblox_id, p.discord_id, p.rank, p.unit, p.id].some((v) => (v || "").toLowerCase().includes(q)))
         : allProfiles;
 
-      const el = document.getElementById("all-profiles-list");
-      el.innerHTML = filtered.length ? filtered.map((p) => `
+      document.getElementById("all-profiles-list").innerHTML = filtered.length ? filtered.map((p) => `
         <div class="req-card">
           <div class="req-head">
             <strong>${p.rp_name || "Ohne RP-Name"} (${p.rank || "Rekrut"})</strong>
@@ -716,7 +613,7 @@
           <div style="color:var(--muted);font-size:13px;margin-top:6px;">
             Roblox: ${p.roblox_name || "–"} (ID: ${p.roblox_id || "–"}) · Discord-ID: ${p.discord_id || "–"} · Dienststelle: ${p.unit || "–"}
           </div>
-          <div style="color:var(--muted);font-size:12px;margin-top:4px;">Führerscheine: ${p.driver_licenses || "–"} · UID: ${p.id}</div>
+          <div style="color:var(--muted);font-size:12px;margin-top:4px;">Führerscheine: ${p.driver_licenses || "–"} · Akten-ID: ${p.id}</div>
           <div class="req-actions">
             <button class="btn btn-accept" onclick="editProfile('${p.id}')" type="button">Bearbeiten</button>
             ${isOwner() && p.id !== currentUser.id ? `<button class="btn btn-reject" onclick="deleteProfile('${p.id}')" type="button">Löschen</button>` : ""}
@@ -731,13 +628,9 @@
       if (!isStaff()) return;
       const { data, error } = await supabaseClient.from("profiles").select("*").order("rp_name", { ascending: true });
       const el = document.getElementById("all-profiles-list");
-      if (error) {
-        el.innerHTML = `<p class="msg-err">${error.message}</p>`;
-        return;
-      }
+      if (error) return (el.innerHTML = `<p class="msg-err">${error.message}</p>`);
       allProfiles = data || [];
-      const licSelect = document.getElementById("lic-user-id");
-      licSelect.innerHTML = allProfiles.map((p) => `<option value="${p.id}">${p.rp_name || p.id} · Roblox-ID: ${p.roblox_id || "–"}</option>`).join("");
+      document.getElementById("lic-user-id").innerHTML = allProfiles.map((p) => `<option value="${p.id}">${p.rp_name || p.id} · Roblox-ID: ${p.roblox_id || "–"}</option>`).join("");
       renderProfilesList();
     }
 
@@ -765,11 +658,7 @@
           ${days.map((d) => {
             const matching = (slots || []).filter((s) => s.slot_date === d && s.slot_time.startsWith(t));
             if (!matching.length) return `<td style="color:var(--muted);">–</td>`;
-            return `<td>${matching.map((s) => `
-              <div class="slot ${s.status}" onclick="${s.status === "frei" ? `bookSlot('${s.id}')` : ""}">
-                <strong>${s.staff_name}</strong><br>${s.topic} (${s.status})
-              </div>
-            `).join("")}</td>`;
+            return `<td>${matching.map((s) => `<div class="slot ${s.status}" onclick="${s.status === "frei" ? `bookSlot('${s.id}')` : ""}"><strong>${s.staff_name}</strong><br>${s.topic} (${s.status})</div>`).join("")}</td>`;
           }).join("")}
         </tr>
       `).join("");
@@ -778,10 +667,7 @@
     window.bookSlot = async (id) => {
       const rpName = currentProfile?.rp_name || document.getElementById("side-name").textContent;
       const { error } = await supabaseClient.from("appointments").update({ status: "gebucht", booked_by: currentUser.id, booked_rp_name: rpName }).eq("id", id);
-      if (error) {
-        setMsg(document.getElementById("global-err"), "Buchungsfehler: " + error.message, true);
-        return;
-      }
+      if (error) return setMsg(document.getElementById("global-err"), "Buchungsfehler: " + error.message, true);
       await loadCalendar();
     };
 
@@ -793,33 +679,25 @@
       const msgEl = document.getElementById("req-msg");
       const code = "A-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
       const { error } = await supabaseClient.from("requests").insert({
-        user_id: currentUser.id,
-        code,
-        category: document.getElementById("req-category").value,
-        topic: document.getElementById("req-topic").value.trim(),
-        rp_name: document.getElementById("req-rp-name").value.trim(),
-        roblox_name: document.getElementById("req-roblox-name").value.trim(),
-        current_rank: document.getElementById("req-rank").value,
-        preferred_date: document.getElementById("req-date").value || null,
-        duration_minutes: Number(document.getElementById("req-duration").value) || 30,
-        location: document.getElementById("req-location").value.trim() || null,
-        notes: document.getElementById("req-notes").value.trim() || null
+        user_id: currentUser.id, code, category: document.getElementById("req-category").value,
+        topic: document.getElementById("req-topic").value.trim(), rp_name: document.getElementById("req-rp-name").value.trim(),
+        roblox_name: document.getElementById("req-roblox-name").value.trim(), current_rank: document.getElementById("req-rank").value,
+        preferred_date: document.getElementById("req-date").value || null, duration_minutes: Number(document.getElementById("req-duration").value) || 30,
+        location: document.getElementById("req-location").value.trim() || null, notes: document.getElementById("req-notes").value.trim() || null
       });
-      if (error) {
-        setMsg(msgEl, "Fehler beim Absenden: " + error.message, true);
-        return;
-      }
-      setMsg(msgEl, "Anfrage erfolgreich gestellt (" + code + ").", false);
-      document.getElementById("req-topic").value = "";
-      document.getElementById("req-notes").value = "";
+      if (error) return setMsg(msgEl, "Fehler: " + error.message, true);
+      setMsg(msgEl, "Anfrage gestellt (" + code + ").", false);
+      e.target.reset();
+      applyAutofillToRequestForm();
       await loadRequests();
     });
 
     document.getElementById("career-file-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById("career-file-msg");
+      const rawUid = document.getElementById("target-user-id").value.trim();
       const payload = {
-        id: document.getElementById("target-user-id").value.trim(),
+        ...(rawUid ? { id: rawUid } : {}),
         role: document.getElementById("target-role").value,
         discord_id: document.getElementById("target-discord-id").value.trim() || null,
         roblox_id: document.getElementById("target-roblox-id").value.trim() || null,
@@ -831,13 +709,14 @@
         driver_licenses: document.getElementById("target-licenses").value.trim(),
         qualifications: document.getElementById("target-quals").value.trim()
       };
-      const { error } = await supabaseClient.from("profiles").upsert(payload, { onConflict: "id" });
-      if (error) {
-        setMsg(msgEl, "Fehler beim Speichern: " + error.message, true);
-        return;
-      }
+
+      const { error } = rawUid
+        ? await supabaseClient.from("profiles").upsert(payload, { onConflict: "id" })
+        : await supabaseClient.from("profiles").insert(payload);
+
+      if (error) return setMsg(msgEl, "Fehler beim Speichern: " + error.message, true);
       setMsg(msgEl, "Akte gespeichert.", false);
-      if (payload.id === currentUser.id) {
+      if (rawUid === currentUser.id) {
         currentProfile = { ...currentProfile, ...payload };
         currentRole = payload.role;
         renderProfile();
@@ -848,14 +727,9 @@
     document.getElementById("license-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById("lic-msg");
-      const userId = document.getElementById("lic-user-id").value;
-      const licenses = document.getElementById("lic-value").value.trim();
-      const { error } = await supabaseClient.from("profiles").update({ driver_licenses: licenses }).eq("id", userId);
-      if (error) {
-        setMsg(msgEl, "Fehler: " + error.message, true);
-        return;
-      }
-      setMsg(msgEl, "Führerscheine/Lizenzen aktualisiert.", false);
+      const { error } = await supabaseClient.from("profiles").update({ driver_licenses: document.getElementById("lic-value").value.trim() }).eq("id", document.getElementById("lic-user-id").value);
+      if (error) return setMsg(msgEl, "Fehler: " + error.message, true);
+      setMsg(msgEl, "Lizenz gespeichert.", false);
       await loadAllProfiles();
     });
 
@@ -863,27 +737,17 @@
       e.preventDefault();
       const msgEl = document.getElementById("slot-msg");
       const { error } = await supabaseClient.from("appointments").insert({
-        slot_date: document.getElementById("slot-date").value,
-        slot_time: document.getElementById("slot-time").value,
-        area: document.getElementById("slot-area").value.trim(),
-        staff_name: document.getElementById("slot-staff").value.trim(),
+        slot_date: document.getElementById("slot-date").value, slot_time: document.getElementById("slot-time").value,
+        area: document.getElementById("slot-area").value.trim(), staff_name: document.getElementById("slot-staff").value.trim(),
         topic: document.getElementById("slot-topic").value.trim()
       });
-      if (error) {
-        setMsg(msgEl, "Fehler: " + error.message, true);
-        return;
-      }
+      if (error) return setMsg(msgEl, "Fehler: " + error.message, true);
       setMsg(msgEl, "Slot freigegeben.", false);
       e.target.reset();
     });
 
     function getDiscordIdFromUser(user) {
-      return (
-        user?.user_metadata?.provider_id ||
-        user?.user_metadata?.sub ||
-        user?.identities?.find((i) => i.provider === "discord")?.id ||
-        "–"
-      );
+      return user?.user_metadata?.provider_id || user?.user_metadata?.sub || user?.identities?.find((i) => i.provider === "discord")?.id || "–";
     }
 
     function renderProfile() {
@@ -898,13 +762,9 @@
       const licenses = currentProfile?.driver_licenses || "–";
       const quals = currentProfile?.qualifications || "–";
 
-      const roleLabel = currentRole === "project_owner"
-        ? "Projektinhaber"
-        : (currentRole === "career_center" ? "Karrierecenter" : "Soldat");
-
       document.getElementById("page-title").textContent = "Moin, " + (currentProfile?.rp_name || discordName);
       document.getElementById("side-name").textContent = discordName;
-      document.getElementById("side-role").textContent = roleLabel;
+      document.getElementById("side-role").textContent = currentRole === "project_owner" ? "Projektinhaber" : (currentRole === "career_center" ? "Karrierecenter" : "Soldat");
       document.getElementById("career-nav-wrap").style.display = isStaff() ? "block" : "none";
 
       document.getElementById("ov-rp-name").textContent = rp;
@@ -926,7 +786,7 @@
       document.getElementById("file-birthday").textContent = birthday;
       document.getElementById("file-licenses").textContent = licenses;
       document.getElementById("file-quals").textContent = quals;
-      document.getElementById("file-uid").textContent = currentUser.id;
+      document.getElementById("file-uid").textContent = currentProfile?.id || currentUser.id;
 
       applyAutofillToRequestForm();
     }
@@ -942,9 +802,7 @@
       document.getElementById("global-err").textContent = "";
       document.getElementById("login-view").style.display = "none";
       document.getElementById("app-view").classList.add("active");
-
-      const meta = user.user_metadata || {};
-      if (meta.avatar_url) document.getElementById("avatar").src = meta.avatar_url;
+      if (user.user_metadata?.avatar_url) document.getElementById("avatar").src = user.user_metadata.avatar_url;
 
       const { data: profile, error } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
       const diag = document.getElementById("diag-box");
@@ -969,23 +827,16 @@
     async function handleOAuthCallbackOnce() {
       const params = new URLSearchParams(window.location.search);
       const authError = params.get("error_description") || params.get("error");
-      if (authError) {
-        setMsg(document.getElementById("login-msg"), "Discord-Login abgebrochen: " + authError, true);
-      }
+      if (authError) setMsg(document.getElementById("login-msg"), "Discord-Login abgebrochen: " + authError, true);
       if (params.has("code")) {
         const { error } = await supabaseClient.auth.exchangeCodeForSession(window.location.href);
-        if (error) {
-          setMsg(document.getElementById("login-msg"), "Session-Austausch fehlgeschlagen: " + error.message, true);
-        }
+        if (error) setMsg(document.getElementById("login-msg"), "Session-Austausch fehlgeschlagen: " + error.message, true);
         window.history.replaceState({}, document.title, REDIRECT_ORIGIN);
       }
     }
 
     document.getElementById("login-btn").addEventListener("click", async () => {
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "discord",
-        options: { redirectTo: REDIRECT_ORIGIN }
-      });
+      const { error } = await supabaseClient.auth.signInWithOAuth({ provider: "discord", options: { redirectTo: REDIRECT_ORIGIN } });
       if (error) setMsg(document.getElementById("login-msg"), error.message, true);
     });
 
