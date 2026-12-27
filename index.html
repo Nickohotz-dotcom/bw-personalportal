@@ -34,9 +34,9 @@
       margin: 0;
       min-height: 100vh;
       background:
-        linear-gradient(90deg, rgba(122, 139, 85, 0.04) 1px, transparent 1px),
-        linear-gradient(rgba(122, 139, 85, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at top right, #1d2921, var(--bg));
+        linear-gradient(90deg, rgba(122, 139, 85, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(122, 139, 85, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at top right, #1f2d23, var(--bg));
       background-size: 36px 36px, 36px 36px, auto;
       color: var(--text);
       font-family: "Inter", system-ui, sans-serif;
@@ -45,20 +45,34 @@
     h1, h2, h3, .brand-title { font-family: "Space Grotesk", "Inter", sans-serif; letter-spacing: -0.015em; }
     .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
     .login-card {
-      position: relative; width: 100%; max-width: 460px; background: var(--card);
-      border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 14px; padding: 34px;
+      position: relative; width: 100%; max-width: 470px; background: var(--card);
+      border: 1px solid var(--line); border-top: 3px solid var(--brass); border-radius: 14px; padding: 34px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
     }
     .login-card::after {
       content: "BW // VS-N"; position: absolute; top: 14px; right: 16px;
       font-size: 10px; letter-spacing: 0.16em; color: var(--brass);
     }
+    .login-emblem { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 
     .app { display: none; min-height: 100vh; }
-    .app.active { display: grid; grid-template-columns: 278px 1fr; }
+    .app.active { display: grid; grid-template-columns: 282px 1fr; }
     aside { background: var(--sidebar); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .brand-box { border: 1px solid var(--line-brass); background: rgba(122, 139, 85, 0.09); border-radius: 10px; padding: 12px 14px; }
-    .brand-title { font-size: 19px; margin: 0; text-transform: uppercase; letter-spacing: 0.05em; }
-    .brand-sub { font-size: 11px; color: var(--brass); letter-spacing: 0.09em; text-transform: uppercase; margin-top: 3px; }
+    .brand-box {
+      border: 1px solid var(--line-brass);
+      background: linear-gradient(135deg, rgba(122, 139, 85, 0.15), rgba(16, 22, 18, 0.9));
+      border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 11px;
+    }
+    .brand-title { font-size: 18px; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+    .brand-sub { font-size: 10px; color: var(--brass); letter-spacing: 0.11em; text-transform: uppercase; margin-top: 2px; }
+    .emblem-svg { width: 38px; height: 38px; flex: 0 0 auto; }
+
+    .tactical-strip {
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 8px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(197, 184, 130, 0.2);
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass);
+    }
+    .tactical-strip span.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-hover); box-shadow: 0 0 8px var(--accent); }
 
     .group-btn, .nav-item, .nav-leaf {
       width: 100%; text-align: left; background: transparent; color: var(--muted);
@@ -76,8 +90,12 @@
     .avatar { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--card-2); border: 1px solid var(--line-brass); }
 
     main { padding: 28px 34px; max-width: 1360px; width: 100%; }
-    .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); margin-bottom: 6px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); margin-bottom: 4px; }
     h1 { margin: 0; font-size: 32px; }
 
     .btn { border: 0; border-radius: 9px; padding: 10px 15px; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -88,7 +106,14 @@
     .btn-reject { background: var(--err-bg); color: var(--err-text); border: 1px solid rgba(176, 72, 72, 0.55); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-top: 2px solid rgba(122, 139, 85, 0.65); border-radius: 14px; padding: 24px; }
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--line);
+      border-top: 2px solid rgba(197, 184, 130, 0.55); border-radius: 14px; padding: 24px; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; right: 0; width: 64px; height: 4px;
+      background: linear-gradient(90deg, transparent, var(--accent));
+    }
     .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
     .row:last-child { border-bottom: 0; }
     .label { color: var(--muted); }
@@ -128,10 +153,25 @@
   </style>
 </head>
 <body>
+  <svg id="bw-emblem-def" width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <g id="bw-crest">
+        <path d="M50 6 L88 18 L84 56 C82 76 68 88 50 95 C32 88 18 76 16 56 L12 18 Z" fill="#18231b" stroke="#c5b882" stroke-width="3.5" />
+        <path d="M44 22 L56 22 L56 44 L78 44 L78 56 L56 56 L56 78 L44 78 L44 56 L22 56 L22 44 L44 44 Z" fill="#8ea163" stroke="#eef2ed" stroke-width="2" />
+        <circle cx="50" cy="50" r="8" fill="#101612" stroke="#c5b882" stroke-width="2.5" />
+      </g>
+    </defs>
+  </svg>
+
   <div id="login-view" class="login-wrap">
     <div class="login-card">
-      <div class="eyebrow">Bundeswehr Roleplay · Personalwesen</div>
-      <h1 style="font-size: 28px; margin-bottom: 8px;">BW Personalportal</h1>
+      <div class="login-emblem">
+        <svg class="emblem-svg" viewBox="0 0 100 100"><use href="#bw-crest" /></svg>
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Bundeswehr Roleplay · Personalwesen</div>
+          <h1 style="font-size: 26px; margin: 0;">BW Personalportal</h1>
+        </div>
+      </div>
       <p style="color: var(--muted); margin: 0 0 20px;">Anmeldung über Discord für Dienstakten, Termine, Lizenzen und Karrierecenter.</p>
       <button id="login-btn" class="btn btn-primary" style="width: 100%;" type="button">Mit Discord anmelden</button>
       <div id="login-msg" class="msg-err"></div>
@@ -141,9 +181,13 @@
   <div id="app-view" class="app">
     <aside>
       <div class="brand-box">
-        <h2 class="brand-title">BW Portal</h2>
-        <div class="brand-sub">Kommando &amp; Aktenwesen</div>
+        <svg class="emblem-svg" viewBox="0 0 100 100"><use href="#bw-crest" /></svg>
+        <div>
+          <h2 class="brand-title">BW Portal</h2>
+          <div class="brand-sub">Kommando &amp; Aktenwesen</div>
+        </div>
       </div>
+      <div class="tactical-strip"><span class="dot"></span>OR-7 · Einsatzbereit</div>
 
       <button class="nav-leaf active" data-tab="overview" type="button">Übersicht</button>
 
@@ -194,9 +238,12 @@
 
     <main>
       <div class="topbar">
-        <div>
-          <div class="eyebrow">Dienststelle · Personalportal</div>
-          <h1 id="page-title">Übersicht</h1>
+        <div class="topbar-left">
+          <svg class="emblem-svg" style="width:44px;height:44px;" viewBox="0 0 100 100"><use href="#bw-crest" /></svg>
+          <div>
+            <div class="eyebrow">Dienststelle · Personalportal · NATO-Code DEU</div>
+            <h1 id="page-title">Übersicht</h1>
+          </div>
         </div>
         <button class="btn btn-primary" data-tab="request-date" type="button">Neue Anfrage</button>
       </div>
