@@ -423,7 +423,7 @@
           </div>
           <div class="card">
             <h2 style="margin-top: 0;">Hinweis zur Akte</h2>
-            <p style="color: var(--muted);">Normale Akten brauchen keine Auth-UID. Nur für Ausbilder/Login-Konten wird die Auth-UID eingetragen.</p>
+            <p style="color: var(--muted);">Wird eine Akte mit Discord-ID oder Roblox-ID angelegt, ordnet das Portal sie beim ersten Discord-Login automatisch zu.</p>
           </div>
         </div>
       </section>
@@ -533,9 +533,7 @@
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
     function createUuid() {
-      if (window.crypto && typeof window.crypto.randomUUID === "function") {
-        return window.crypto.randomUUID();
-      }
+      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
       return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
         const r = (Math.random() * 16) | 0;
         const v = c === "x" ? r : (r & 0x3) | 0x8;
@@ -774,7 +772,7 @@
 
       const { error } = await supabaseClient.from("profiles").upsert(payload, { onConflict: "id" });
       if (error) return setMsg(msgEl, "Fehler beim Speichern: " + error.message, true);
-      setMsg(msgEl, hasValidUuid ? "Akte gespeichert." : "Akte ohne Auth-UID gespeichert (ID automatisch vergeben).", false);
+      setMsg(msgEl, hasValidUuid ? "Akte gespeichert." : "Akte vorgemerkt – wird beim Discord-Login automatisch verknüpft.", false);
       if (targetId === currentUser.id) {
         currentProfile = { ...currentProfile, ...payload };
         currentRole = payload.role;
@@ -806,7 +804,7 @@
     });
 
     function getDiscordIdFromUser(user) {
-      return user?.user_metadata?.provider_id || user?.user_metadata?.sub || user?.identities?.find((i) => i.provider === "discord")?.id || "–";
+      return user?.user_metadata?.provider_id || user?.user_metadata?.sub || user?.identities?.find((i) => i.provider === "discord")?.id || null;
     }
 
     function renderProfile() {
@@ -814,7 +812,7 @@
       const rp = currentProfile?.rp_name || "Noch nicht angelegt";
       const roblox = currentProfile?.roblox_name || "–";
       const robloxId = currentProfile?.roblox_id || "–";
-      const discordId = currentProfile?.discord_id || getDiscordIdFromUser(currentUser);
+      const discordId = currentProfile?.discord_id || getDiscordIdFromUser(currentUser) || "–";
       const rank = currentProfile?.rank || "Rekrut";
       const unit = currentProfile?.unit || "Keine Zuordnung";
       const birthday = currentProfile?.birthday || "–";
@@ -863,11 +861,23 @@
       document.getElementById("app-view").classList.add("active");
       if (user.user_metadata?.avatar_url) document.getElementById("avatar").src = user.user_metadata.avatar_url;
 
-      const { data: profile, error } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      const authDiscordId = getDiscordIdFromUser(user);
+      let { data: profile, error } = await supabaseClient.from("profiles").select("*").eq("id", user.id).maybeSingle();
+
+      if (!error && !profile && authDiscordId) {
+        const { data: claimed, error: claimErr } = await supabaseClient.rpc("claim_my_profile", {
+          p_discord_id: authDiscordId,
+          p_roblox_id: null
+        });
+        if (!claimErr && claimed) {
+          profile = claimed;
+        }
+      }
+
       const diag = document.getElementById("diag-box");
       if (error || !profile) {
         diag.style.display = "block";
-        diag.innerHTML = `<strong>Diagnose:</strong> UID <code>${user.id}</code> · Profil nicht lesbar oder leer${error ? ` (${error.message})` : ""}.`;
+        diag.innerHTML = `<strong>Diagnose:</strong> UID <code>${user.id}</code> · Discord-ID <code>${authDiscordId || "unbekannt"}</code> · Keine passende Akte gefunden${error ? ` (${error.message})` : ""}.`;
       } else {
         diag.style.display = "none";
       }
